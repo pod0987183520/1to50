@@ -44,7 +44,7 @@ const DOM = {
     calcAnswerMask: document.getElementById('calcAnswerMask'),
     resumeBanner: document.getElementById('resumeBanner'),
     rewardHeaderBtn: document.getElementById('btn-header-reward'),
-    voiceHeaderBtn: document.getElementById('btn-header-voice'),
+    voiceToggleBtn: document.getElementById('btn-settings-voice'),
     resultModal: document.getElementById('resultModal'),
     finalScore: document.getElementById('finalScore'),
     rewardSummaryBox: document.getElementById('rewardSummaryBox'),
@@ -113,15 +113,15 @@ function unlockAudioOnGesture() {
 }
 
 function updateVoiceButtonUI() {
-    if (!DOM.voiceHeaderBtn) return;
+    if (!DOM.voiceToggleBtn) return;
     if (isVoiceMuted) {
-        DOM.voiceHeaderBtn.innerText = '🔇';
-        DOM.voiceHeaderBtn.classList.add('is-muted');
-        DOM.voiceHeaderBtn.title = '目前已靜音，點擊開啟鼓勵語音';
+        DOM.voiceToggleBtn.innerText = '🔇 已靜音';
+        DOM.voiceToggleBtn.classList.add('is-muted');
+        DOM.voiceToggleBtn.title = '目前已靜音，點擊開啟鼓勵語音';
     } else {
-        DOM.voiceHeaderBtn.innerText = '🔊';
-        DOM.voiceHeaderBtn.classList.remove('is-muted');
-        DOM.voiceHeaderBtn.title = '鼓勵語音開啟中，點擊靜音';
+        DOM.voiceToggleBtn.innerText = '🔊 開啟中';
+        DOM.voiceToggleBtn.classList.remove('is-muted');
+        DOM.voiceToggleBtn.title = '鼓勵語音開啟中，點擊靜音';
     }
 }
 
@@ -259,7 +259,7 @@ function setRewardBalance(amount) {
 function updateRewardUI() {
     const balance = getRewardBalance();
     if (DOM.rewardHeaderBtn) {
-        DOM.rewardHeaderBtn.innerText = `💰 ${balance}元`;
+        DOM.rewardHeaderBtn.innerText = `💰 累計獎金 ${balance}元`;
     }
     const modalBal = document.getElementById('rewardModalBalance');
     if (modalBal) modalBal.innerText = String(balance);

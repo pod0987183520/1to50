@@ -13,12 +13,12 @@
     <meta property="og:title" content="1到50測試版 - (陳新昱設計)">
     <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲（測試版），每日挑戰活化大腦！">
     <meta property="og:url" content="https://pod0987183520.github.io/1to50/test/">
-    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.01">
+    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.02">
 
-    <link rel="icon" href="z_img_app_192.png?v=test-9.01" type="image/png">
-    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.01">
-    <link rel="manifest" href="manifest.json?v=test-9.01">
-    <link rel="stylesheet" href="style.css?v=test-9.01">
+    <link rel="icon" href="z_img_app_192.png?v=test-9.02" type="image/png">
+    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.02">
+    <link rel="manifest" href="manifest.json?v=test-9.02">
+    <link rel="stylesheet" href="style.css?v=test-9.02">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與測試版 PWA 判斷
         (function() {
@@ -93,13 +93,12 @@
     <header class="app-header">
         <div class="header-content">
             <div class="header-brand">
-                <img src="z_img_app_192.png?v=test-9.01" alt="1到50測試版" class="header-mini-avatar">
+                <img src="z_img_app_192.png?v=test-9.02" alt="1到50測試版" class="header-mini-avatar">
                 <span class="header-brand-title">1到50測試版</span>
             </div>
 
             <div class="header-actions">
-                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看累積獎金" onclick="openRewardModal()">💰 0元</button>
-                <button type="button" id="btn-header-voice" class="btn-header-icon" title="切換鼓勵語音" onclick="toggleVoiceMute()">🔊</button>
+                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看累積獎金" onclick="openRewardModal()">💰 累計獎金 0元</button>
                 <button type="button" id="btn-header-restart" class="btn-header-icon" title="重新開局" onclick="confirmRestartNewGame()">🔄</button>
                 <button type="button" id="btn-header-install" class="btn-header-install" title="將 1到50測試版 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝</button>
                 <button type="button" id="btn-header-gear" class="btn-settings-gear" title="選擇難度設定" onclick="openDifficultyModal()">⚙️</button>
@@ -115,19 +114,15 @@
             <span>✅ 已為您接續上次未完成的進度</span>
         </div>
 
-        <!-- 頂部資訊列：左側(提示翻牌按鈕 + 直式加法計算式) / 右側(難度 + 計時器與排行榜) -->
+        <!-- 頂部資訊列：左側(提示翻牌按鈕) / 中間(無框直式加法算式，置中於提示與難度之間) / 右側(難度 + 計時器與排行榜) -->
         <div class="info-bar">
-            <!-- 左側群組：提示翻牌 + 直式加法算式 -->
-            <div class="left-hint-calc-group">
-                <!-- 左側：上方「提示」標籤 + 下方可點擊翻牌提示框 -->
-                <div class="info-column">
-                    <span class="info-column-label">提示</span>
-                    <button type="button" id="hintDisplay" class="target-hint hint-masked" onclick="revealHint()" title="點擊一下查看目標數字">
-                        <span id="hintNumber" class="hint-number hint-label-text">提示</span>
-                    </button>
-                </div>
+            <!-- 左側：提示翻牌按鈕 (移除上方重複標籤) -->
+            <button type="button" id="hintDisplay" class="target-hint hint-masked" onclick="revealHint()" title="點擊一下查看目標數字">
+                <span id="hintNumber" class="hint-number hint-label-text">提示</span>
+            </button>
 
-                <!-- 提示右側：直式加法計算式 (第一行被加數、第二行+加數、第三行橫線、第四行幾位數問號) -->
+            <!-- 中間：直式加法計算式 (無外框，置中於提示與難度正中間) -->
+            <div class="vertical-calc-wrap">
                 <div id="verticalCalcBox" class="vertical-calc-box" aria-label="直式加法計算提示">
                     <div class="calc-row calc-augend">
                         <span id="calcAugend">0</span>
@@ -218,6 +213,11 @@
                         <div class="diff-label">× 7 倍數 <span class="diff-bonus-tag">過關 +70元</span></div>
                         <div class="diff-desc">7, 14, 21 … 350<br>共需點擊 50 次</div>
                     </div>
+                </div>
+
+                <div class="settings-voice-row">
+                    <span class="settings-voice-label">🔊 鼓勵語音音效</span>
+                    <button type="button" id="btn-settings-voice" class="btn-settings-voice" onclick="toggleVoiceMute()">🔊 開啟中</button>
                 </div>
             </div>
 
@@ -375,12 +375,12 @@
         </div>
     </div>
 
-    <script src="game.js?v=test-9.01"></script>
+    <script src="game.js?v=test-9.02"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=test-9.01')
+                navigator.serviceWorker.register('sw.js?v=test-9.02')
                     .then(registration => console.log('1到50測試版 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });
