@@ -1795,21 +1795,28 @@ html.is-pwa-standalone #btn-header-install {
     }
 }
 
-/* 電腦版專屬：取 v9.05 與 v9.06 中間尺寸，恢復舒適寬度防止頂端列重疊，同時不遮蔽秒數 */
+/* 電腦版專屬：隱藏捲軸、優先確保頂部秒數可見，並縮小底部設計列至與統計行等大 */
 @media (min-width: 768px) {
     :root {
         --board-width: min(94vw, calc(100dvh - 295px), 415px);
     }
     .main-container {
-        justify-content: safe center;
-        padding-top: 6px;
-        overflow-y: auto;
+        justify-content: flex-start;
+        padding-top: 4px;
+        overflow: hidden;
     }
     .grid-cell {
         font-size: clamp(26px, 6.2vmin, 43px);
     }
     .grid-cell.three-digit {
         font-size: clamp(20px, 4.8vmin, 33px);
+    }
+    .footer-design-text {
+        font-size: clamp(13px, 3.6vw, 15px);
+    }
+    .btn-footer-suggest {
+        font-size: clamp(13px, 3.6vw, 15px);
+        padding: 2px 10px;
     }
 }
 
