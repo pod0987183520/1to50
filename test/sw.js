@@ -1,16 +1,23 @@
-const CACHE_NAME = '1to50-pwa-cache-v7.04';
+const CACHE_NAME = '1to50-test-pwa-cache-v9.00';
 
 const ASSETS_TO_CACHE = [
   'index.html',
-  'style.css?v=7.04',
-  'game.js?v=7.04',
-  'manifest.json?v=7.04',
-  'z_img_app_192.png?v=7.04',
-  'z_img_app_512.png?v=7.04',
-  'z_img_line.png'
+  'style.css?v=test-9.00',
+  'game.js?v=test-9.00',
+  'manifest.json?v=test-9.00',
+  'z_img_app_192.png?v=test-9.00',
+  'z_img_app_512.png?v=test-9.00',
+  'z_img_line.png',
+  'audio/praise_01.mp3',
+  'audio/praise_02.mp3',
+  'audio/praise_03.mp3',
+  'audio/praise_04.mp3',
+  'audio/halfway.mp3',
+  'audio/almost_10.mp3',
+  'audio/almost_5.mp3',
+  'audio/complete.mp3'
 ];
 
-// 安裝時，預先塞入基本快取
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -19,13 +26,12 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// 啟用時，清除舊的快取空間
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
+          if (cache.startsWith('1to50-test-pwa-cache-') && cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
         })
@@ -34,16 +40,14 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 【核心策略：網路優先策略 Network-First，嚴格排除後端 API】
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  
-  // 嚴格排除 Google Apps Script API 與外部跨域請求，絕不攔截或重發
-  if (url.includes('script.google.com') || 
-      url.includes('googleusercontent.com') || 
+
+  if (url.includes('script.google.com') ||
+      url.includes('googleusercontent.com') ||
       url.includes('googleapis.com') ||
       !url.startsWith(self.location.origin)) {
-    return; // 直接交由瀏覽器原生網路處理
+    return;
   }
 
   event.respondWith(

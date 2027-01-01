@@ -8,19 +8,19 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>1~50遊戲 - 延緩失智健腦訓練</title>
+    <title>1到50測試版 - 延緩失智健腦訓練</title>
     
-    <meta property="og:title" content="1~50遊戲 - (陳新昱設計)">
-    <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲，每日挑戰活化大腦！">
-    <meta property="og:url" content="https://pod0987183520.github.io/1to50/">
-    <meta property="og:image" content="https://pod0987183520.github.io/1to50/z_img_app_512.png?v=7.04">
+    <meta property="og:title" content="1到50測試版 - (陳新昱設計)">
+    <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲（測試版），每日挑戰活化大腦！">
+    <meta property="og:url" content="https://pod0987183520.github.io/1to50/test/">
+    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.00">
 
-    <link rel="icon" href="z_img_app_192.png?v=7.04" type="image/png">
-    <link rel="apple-touch-icon" href="z_img_app_192.png?v=7.04">
-    <link rel="manifest" href="manifest.json?v=7.04">
-    <link rel="stylesheet" href="style.css?v=7.04">
+    <link rel="icon" href="z_img_app_192.png?v=test-9.00" type="image/png">
+    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.00">
+    <link rel="manifest" href="manifest.json?v=test-9.00">
+    <link rel="stylesheet" href="style.css?v=test-9.00">
     <script>
-        // LINE 內嵌瀏覽器極速逃脫機制與 PWA 判斷
+        // LINE 內嵌瀏覽器極速逃脫機制與測試版 PWA 判斷
         (function() {
             try {
                 var ua = (navigator.userAgent || '').toLowerCase();
@@ -36,7 +36,7 @@
                             window.navigator.standalone === true ||
                             window.location.search.indexOf('source=pwa') !== -1 ||
                             (document.referrer && document.referrer.indexOf('android-app://') === 0) ||
-                            localStorage.getItem('1to50_pwa_installed') === 'true';
+                            localStorage.getItem('1to50_test_pwa_installed') === 'true';
                 if (isPWA) {
                     document.documentElement.classList.add('is-pwa-standalone');
                 }
@@ -61,14 +61,14 @@
     <!-- Android 專屬安裝 App 教學彈窗 -->
     <div id="androidInstallGuideModal" class="modal-overlay hidden">
         <div class="modal-card">
-            <h3 class="guide-modal-title">🤖 Android 安裝 App 教學</h3>
+            <h3 class="guide-modal-title">🤖 Android 安裝測試版 App</h3>
             <div class="guide-steps-box">
                 <p>1. 點擊瀏覽器右上角的 <strong>「選單」圖示 ⋮</strong></p>
                 <p>2. 點選 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」 📲</strong></p>
                 <div style="background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-top: 12px;">
                     <p style="font-size: 15px; color: #fef08a; margin: 0; line-height: 1.5;">
                         💡 <strong>若在 LINE 中開啟：</strong><br>
-                        請點右上角 <strong>「⋮」</strong> ➜ 點選 <strong>「在預設瀏覽器中開啟」</strong>（Chrome），即可一鍵安裝到桌面！
+                        請點右上角 <strong>「⋮」</strong> ➜ 點選 <strong>「在預設瀏覽器中開啟」</strong>（Chrome），即可一鍵安裝「1到50測試版」到桌面！
                     </p>
                 </div>
             </div>
@@ -83,55 +83,78 @@
             <div class="guide-steps-box">
                 <p>1. 點擊瀏覽器最下方的 <strong>「分享」圖示 📤</strong></p>
                 <p>2. 往下滑動，點選 <strong>「加入主畫面」 ➕</strong></p>
-                <p>3. 點擊右上角 <strong>「新增」</strong> 即可在桌面秒開使用！</p>
+                <p>3. 點擊右上角 <strong>「新增」</strong> 即可在桌面開啟「1到50測試版」！</p>
             </div>
             <button class="btn-primary-close" style="margin-top: 18px;" onclick="document.getElementById('iosInstallModal').classList.add('hidden')">我知道了 👍</button>
         </div>
     </div>
 
-    <!-- 頂部極簡導覽列 (左側: 代表性 Icon + 1~50遊戲 / 右側: 安裝App按鈕 + 齒輪圖形) -->
+    <!-- 頂部導覽列 -->
     <header class="app-header">
         <div class="header-content">
             <div class="header-brand">
-                <img src="z_img_app_192.png?v=7.00" alt="1~50遊戲" class="header-mini-avatar">
-                <span class="header-brand-title">1~50遊戲</span>
+                <img src="z_img_app_192.png?v=test-9.00" alt="1到50測試版" class="header-mini-avatar">
+                <span class="header-brand-title">1到50測試版</span>
             </div>
 
-            <!-- 頂端列右側按鈕群：安裝App 按鈕 + 齒輪設定 -->
             <div class="header-actions">
-                <button id="btn-header-install" class="btn-header-install" title="將 1~50遊戲 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝App</button>
-                <button id="btn-header-gear" class="btn-settings-gear" title="選擇難度設定" onclick="openDifficultyModal()">⚙️</button>
+                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看動腦獎金帳戶" onclick="openRewardModal()">💰 0元</button>
+                <button type="button" id="btn-header-voice" class="btn-header-icon" title="切換鼓勵語音" onclick="toggleVoiceMute()">🔊</button>
+                <button type="button" id="btn-header-restart" class="btn-header-icon" title="重新開局" onclick="confirmRestartNewGame()">🔄</button>
+                <button type="button" id="btn-header-install" class="btn-header-install" title="將 1到50測試版 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝</button>
+                <button type="button" id="btn-header-gear" class="btn-settings-gear" title="選擇難度設定" onclick="openDifficultyModal()">⚙️</button>
             </div>
         </div>
     </header>
 
     <!-- 主容器 -->
     <main class="main-container">
-        
-        <!-- 頂部資訊列：左側提醒指示 + 右側難度設定與計時排行榜 -->
+
+        <!-- 接續殘局提示條 -->
+        <div id="resumeBanner" class="resume-banner hidden">
+            <span>✅ 已為您接續上次未完成的進度</span>
+        </div>
+
+        <!-- 頂部資訊列：左側(提示翻牌按鈕 + 直式加法計算式) / 右側(難度 + 計時器與排行榜) -->
         <div class="info-bar">
-            <!-- 左側：上方「提醒」標籤 + 下方目標數字方框 -->
-            <div class="info-column">
-                <span class="info-column-label">提醒</span>
-                <div id="hintDisplay" class="target-hint" title="目前應點選的目標數字">
-                    <span id="hintNumber" class="hint-number">1</span>
+            <!-- 左側群組：提示翻牌 + 直式加法算式 -->
+            <div class="left-hint-calc-group">
+                <!-- 左側：上方「提示」標籤 + 下方可點擊翻牌提示框 -->
+                <div class="info-column">
+                    <span class="info-column-label">提示</span>
+                    <button type="button" id="hintDisplay" class="target-hint hint-masked" onclick="revealHint()" title="點擊一下查看目標數字">
+                        <span id="hintNumber" class="hint-number hint-label-text">提示</span>
+                    </button>
+                </div>
+
+                <!-- 提示右側：直式加法計算式 (第一行被加數、第二行+加數、第三行橫線、第四行幾位數問號) -->
+                <div id="verticalCalcBox" class="vertical-calc-box" aria-label="直式加法計算提示">
+                    <div class="calc-row calc-augend">
+                        <span id="calcAugend">0</span>
+                    </div>
+                    <div class="calc-row calc-addend">
+                        <span class="calc-op">+</span>
+                        <span id="calcAddend">1</span>
+                    </div>
+                    <div class="calc-line"></div>
+                    <div class="calc-row calc-answer">
+                        <span id="calcAnswerMask">?</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- 右側群組：上方「難度」標籤+放大靶心按鈕 + 排行榜與計時器 (靠右對齊) -->
+            <!-- 右側群組：難度按鈕 + 排行榜與計時器 -->
             <div class="right-controls-group">
-                <!-- 難度直列群組：上方標籤 + 下方放大靶心正方形按鈕 -->
                 <div class="info-column">
                     <span class="info-column-label">難度</span>
-                    <button id="difficultyBtn" class="btn-difficulty-square" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
+                    <button type="button" id="difficultyBtn" class="btn-difficulty-square" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
                         <span class="diff-square-icon">🎯</span>
                     </button>
                 </div>
-                
-                <!-- 計時器 + 歷史戰績(排行榜)按鈕 -->
+
                 <div class="right-timer-box">
                     <div id="timerDisplay" class="timer">⏱️ 0.00 秒</div>
-                    <button id="historyBtn" class="btn-history" title="查看歷史戰績與排行榜">📊</button>
+                    <button type="button" id="historyBtn" class="btn-history" title="查看歷史戰績與排行榜">📊</button>
                 </div>
             </div>
         </div>
@@ -153,9 +176,8 @@
             <div class="divider-line"></div>
         </div>
 
-        <!-- 底部版權與延緩失智陪伴聲明 (安全排版：按鈕移至最底端防止誤觸) -->
+        <!-- 底部版權與遊玩統計 -->
         <footer class="app-footer">
-            <p class="footer-notice">此為延緩失智健腦遊戲，每日練習活化大腦</p>
             <div class="footer-counters">
                 <span>累積遊玩：<strong id="totalPlays">0</strong> 次</span>
                 <span class="counter-sep">|</span>
@@ -164,6 +186,7 @@
             <div class="footer-design-bar">
                 <span class="footer-design-text">App設計:陳新昱</span>
                 <button type="button" class="btn-footer-suggest" onclick="openFeedbackModal()" title="點擊向陳新昱提供寶貴建議">💡 我想建議</button>
+                <button type="button" class="btn-footer-info" onclick="openRewardModal()" title="查看獎金與初衷說明">ℹ️ 初衷說明</button>
             </div>
         </footer>
 
@@ -172,7 +195,6 @@
     <!-- 設定與家庭守護彈窗 (難度選擇 + 晚輩守護儀表板) -->
     <div id="difficultyModal" class="modal-overlay hidden">
         <div class="modal-content settings-modal-content">
-            <!-- 頂端分頁切換 (Tabs) -->
             <div class="modal-tabs">
                 <button type="button" id="tab-btn-diff" class="tab-btn active" onclick="switchSettingsTab('diff')">🎯 難度設定</button>
                 <button type="button" id="tab-btn-family" class="tab-btn" onclick="switchSettingsTab('family')">👨‍👩‍👧 家庭守護</button>
@@ -182,45 +204,39 @@
             <div id="tab-content-diff" class="tab-content-panel">
                 <div class="difficulty-options">
                     <div class="difficulty-option" id="diff-x1" data-step="1">
-                        <div class="diff-label">標準模式</div>
+                        <div class="diff-label">標準模式 <span class="diff-bonus-tag">過關 +10元</span></div>
                         <div class="diff-desc">整數 1, 2, 3 … 50<br>共需點擊 50 次</div>
                     </div>
                     <div class="difficulty-option" id="diff-x2" data-step="2">
-                        <div class="diff-label">× 2 倍數</div>
+                        <div class="diff-label">× 2 倍數 <span class="diff-bonus-tag">過關 +20元</span></div>
                         <div class="diff-desc">2, 4, 6 … 100<br>共需點擊 50 次</div>
                     </div>
                     <div class="difficulty-option" id="diff-x5" data-step="5">
-                        <div class="diff-label">× 5 倍數</div>
+                        <div class="diff-label">× 5 倍數 <span class="diff-bonus-tag">過關 +50元</span></div>
                         <div class="diff-desc">5, 10, 15 … 250<br>共需點擊 50 次</div>
                     </div>
                     <div class="difficulty-option" id="diff-x7" data-step="7">
-                        <div class="diff-label">× 7 倍數</div>
+                        <div class="diff-label">× 7 倍數 <span class="diff-bonus-tag">過關 +70元</span></div>
                         <div class="diff-desc">7, 14, 21 … 350<br>共需點擊 50 次</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Tab 2: 家庭守護分頁 (長輩狀態儀表板 / 身分設定) -->
+            <!-- Tab 2: 家庭守護分頁 -->
             <div id="tab-content-family" class="tab-content-panel hidden">
-                
-                <!-- 子視圖 A：晚輩守護儀表板 (長輩今日動態) -->
                 <div id="familyDashboardView" class="family-view-block hidden">
                     <div class="family-status-header">
                         <div class="family-email-badge">📧 <span id="dashFamilyEmail">family@gmail.com</span></div>
                         <button type="button" class="btn-sm-edit" onclick="showFamilyConfigForm()" title="修改綁定設定">⚙️ 設定</button>
                     </div>
-
                     <div id="eldersCardsContainer" class="elders-cards-container">
-                        <!-- 長輩卡片將由 JS 動態渲染 (爸爸 / 媽媽) -->
                         <div class="family-loading">載入長輩動態中... ⏳</div>
                     </div>
-
                     <div class="dash-actions-bar">
                         <button type="button" class="btn-refresh-dash" onclick="fetchFamilyStatus(true)">🔄 重新整理長輩動態</button>
                     </div>
                 </div>
 
-                <!-- 子視圖 B：長輩機綁定提示 -->
                 <div id="familyElderView" class="family-view-block hidden">
                     <div class="elder-status-card">
                         <div class="elder-avatar" id="elderAvatarIcon">👨</div>
@@ -231,7 +247,6 @@
                     </div>
                 </div>
 
-                <!-- 子視圖 C：家庭設定表單 (綁定 Email + 角色單選) -->
                 <div id="familyFormView" class="family-view-block">
                     <div class="family-form-box">
                         <div class="form-title-group">
@@ -239,12 +254,10 @@
                             <span class="form-title-text">家庭守護與動態同步</span>
                         </div>
                         <p class="form-tips">全家輸入同一個 Gmail，長輩動腦訓練，晚輩隨時掌握！</p>
-
                         <div class="form-item">
                             <label class="form-label-lg" for="familyInputEmail">1. 晚輩的 Gmail 信箱：</label>
                             <input type="email" id="familyInputEmail" class="form-input-lg" placeholder="例如：family520@gmail.com" autocomplete="email">
                         </div>
-
                         <div class="form-item">
                             <label class="form-label-lg">2. 這台手機是誰在使用？</label>
                             <div class="role-selector-grid">
@@ -274,18 +287,70 @@
                                 </label>
                             </div>
                         </div>
-
                         <div class="form-btn-group">
                             <button type="button" class="btn-save-family" onclick="saveFamilyConfig()">💾 儲存並綁定</button>
                             <button type="button" id="btnCancelFamilyForm" class="btn-cancel-family hidden" onclick="cancelFamilyForm()">取消</button>
                         </div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- 彈窗底部統一關閉按鈕 -->
-            <button id="closeDifficultyBtn" class="btn-close" style="margin-top: 16px;" onclick="closeDifficultyModal()">關閉</button>
+            <button type="button" id="closeDifficultyBtn" class="btn-close" style="margin-top: 16px;" onclick="closeDifficultyModal()">關閉</button>
+        </div>
+    </div>
+
+    <!-- 💰 動腦獎金帳戶彈窗 -->
+    <div id="rewardModal" class="modal-overlay hidden">
+        <div class="modal-card reward-modal-card">
+            <button type="button" class="btn-modal-close-x" title="關閉視窗" onclick="closeRewardModal()">✕</button>
+            <div class="modal-title" style="color: #ffcc02;">💰 動腦獎金帳戶</div>
+
+            <div class="reward-balance-panel">
+                <div class="reward-balance-label">目前累積動腦獎金</div>
+                <div id="rewardModalBalance" class="reward-balance-amount">0 元</div>
+                <div id="rewardAccountPreview" class="reward-account-preview">尚未登記入帳銀行資料</div>
+            </div>
+
+            <div class="reward-story-box">
+                <div class="reward-story-title">政府鼓勵長輩動腦初衷</div>
+                <p>為了降低長輩失智的發生頻率，政府鼓勵大家天天動腦訓練腦力！只要花小錢鼓勵長輩持續挑戰，就能避免未來長照花費更多社會資源。難度越高，每局獎金越多喔！</p>
+                <div class="reward-rate-grid">
+                    <div class="reward-rate-item">標準 ×1：<strong>10元</strong></div>
+                    <div class="reward-rate-item">×2 倍數：<strong>20元</strong></div>
+                    <div class="reward-rate-item">×5 倍數：<strong>50元</strong></div>
+                    <div class="reward-rate-item highlight">×7 倍數：<strong>70元</strong></div>
+                </div>
+            </div>
+
+            <div class="reward-form-box">
+                <div class="reward-form-title">登記入帳帳戶（僅存在本機手機）</div>
+                <div class="form-item-compact">
+                    <label class="form-label-sm" for="bankCodeInput">銀行行號（3碼）</label>
+                    <div class="bank-code-row">
+                        <input type="tel" id="bankCodeInput" class="form-input" maxlength="3" placeholder="例如：808 或 700" oninput="updateBankNamePreview()">
+                        <span id="bankNamePreview" class="bank-name-badge">請輸入3碼</span>
+                    </div>
+                </div>
+                <div class="form-item-compact">
+                    <label class="form-label-sm" for="bankAccountInput">銀行帳號</label>
+                    <input type="tel" id="bankAccountInput" class="form-input" placeholder="請輸入帳號數字">
+                </div>
+                <div class="form-item-compact">
+                    <label class="form-label-sm" for="bankHolderNameInput">戶名 / 姓名</label>
+                    <input type="text" id="bankHolderNameInput" class="form-input" placeholder="例如：王大明">
+                </div>
+                <div class="reward-btn-row">
+                    <button type="button" class="btn-save-reward" onclick="saveRewardProfile()">💾 儲存帳戶資料</button>
+                    <button type="button" class="btn-withdraw-reward" onclick="requestRewardWithdraw()">💵 申請領出現金</button>
+                </div>
+            </div>
+
+            <div class="reward-disclaimer-box">
+                <strong>ℹ️ 防失智訓練 App 初衷說明</strong><br>
+                本工具為防失智動腦訓練專用，僅分享予認識的朋友、日照或長照機構使用。畫面中之「動腦獎金」與「銀行帳戶登記」屬鼓勵長輩持續挑戰之趣味激勵設計，非真實政府補助或實際匯款。您填寫的任何資料僅儲存在這台手機瀏覽器本機內，絕不會上傳至任何伺服器。
+            </div>
+
+            <button type="button" class="btn-close" onclick="closeRewardModal()">關閉</button>
         </div>
     </div>
 
@@ -294,9 +359,11 @@
         <div class="modal-content">
             <div class="modal-title">🎉 挑戰完成！</div>
             <div id="finalScore" class="modal-score">本次成績：0.00 秒</div>
+            <div id="rewardSummaryBox" class="reward-summary-box"></div>
             <div id="rankMessage" class="modal-rank"></div>
             <div id="praiseMessage" class="modal-praise"></div>
-            <button id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
+            <button type="button" class="btn-withdraw-inline" onclick="openRewardModalFromResult()">💵 領出現金 / 查看獎金帳戶</button>
+            <button type="button" id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
         </div>
     </div>
 
@@ -306,14 +373,14 @@
             <div class="modal-title">📊 歷史戰績</div>
             <div id="historyModeLabel" class="history-subtitle">保留近 90 天的最佳紀錄</div>
             <div id="historyList" class="history-list"></div>
-            <button id="closeHistoryBtn" class="btn-close" onclick="closeHistoryModal()">關閉</button>
+            <button type="button" id="closeHistoryBtn" class="btn-close" onclick="closeHistoryModal()">關閉</button>
         </div>
     </div>
 
     <!-- 系統設計與開發建議反饋彈窗 (Feedback Modal) -->
     <div id="feedbackModal" class="modal-overlay hidden">
         <div class="modal-card feedback-modal-card">
-            <button id="btn-close-feedback-modal" class="btn-modal-close-x" title="關閉視窗" onclick="closeFeedbackModal()">✕</button>
+            <button type="button" id="btn-close-feedback-modal" class="btn-modal-close-x" title="關閉視窗" onclick="closeFeedbackModal()">✕</button>
             <div class="feedback-modal-header">
                 <div class="feedback-avatar-badge">
                     <span style="font-size: 26px;">💡</span>
@@ -334,18 +401,18 @@
                     <label class="form-label" style="font-size: 16px; font-weight: 800; color:#f8fafc; display:block; margin-bottom:4px; text-align:left;">建議事項與回饋：</label>
                     <textarea id="feedback-input-content" class="form-input" rows="4" placeholder="請在此留下您對玩法、字體大小、語音或版面的任何寶貴建議..."></textarea>
                 </div>
-                <button id="btn-submit-feedback" class="btn-primary-save" onclick="submitFeedback()">✉️ 送出建議</button>
+                <button type="button" id="btn-submit-feedback" class="btn-primary-save" onclick="submitFeedback()">✉️ 送出建議</button>
             </div>
         </div>
     </div>
 
-    <script src="game.js?v=7.04"></script>
+    <script src="game.js?v=test-9.00"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=7.04')
-                    .then(registration => console.log('1~50 遊戲 ServiceWorker 註冊成功！'))
+                navigator.serviceWorker.register('sw.js?v=test-9.00')
+                    .then(registration => console.log('1到50測試版 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });
         }
