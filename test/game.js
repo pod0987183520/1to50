@@ -1,5 +1,5 @@
 // ==========================================
-// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.04)
+// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.05)
 // ==========================================
 const STORAGE_PREFIX = '1to50_test_';
 const KEY_SAVED_MODE = STORAGE_PREFIX + 'saved_mode';
@@ -59,18 +59,50 @@ const DOM = {
 };
 
 // ==========================================
-// 2. 情緒價值語音系統 (預錄 MP3 + Web Speech 備援)
+// 2. 情緒價值語音系統 (高情緒預錄 MP3 + Web Audio 慶祝音效 + Web Speech 備援)
 // ==========================================
 const AUDIO_FILES = {
-    praise_01: { src: 'audio/praise_01.mp3', text: '哇！太強了！' },
-    praise_02: { src: 'audio/praise_02.mp3', text: '哇！速度好快喔！' },
-    praise_03: { src: 'audio/praise_03.mp3', text: '太厲害了，繼續加油！' },
-    praise_04: { src: 'audio/praise_04.mp3', text: '你的腦筋真靈活喔！' },
-    halfway:   { src: 'audio/halfway.mp3',   text: '哇！你已經挑戰到一半囉，超棒的！' },
-    almost_10: { src: 'audio/almost_10.mp3', text: '哇！只剩下最後十個了，加油！' },
-    almost_5:  { src: 'audio/almost_5.mp3',  text: '太讚了！只剩下最後五個還沒解開囉！' },
-    complete:  { src: 'audio/complete.mp3',  text: '恭喜過關！你真的太厲害了，又賺到動腦獎金囉！' }
+    praise_01: { src: 'audio/praise_01.mp3?v=test-9.05', text: '哇賽！你也太強了吧！太神啦！' },
+    praise_02: { src: 'audio/praise_02.mp3?v=test-9.05', text: '天哪！速度也太快了吧！根本是神手耶！' },
+    praise_03: { src: 'audio/praise_03.mp3?v=test-9.05', text: '噢耶！太厲害了！繼續衝啊！' },
+    praise_04: { src: 'audio/praise_04.mp3?v=test-9.05', text: '哇哈！你的腦筋也太靈活了吧！超讚的啦！' },
+    halfway:   { src: 'audio/halfway.mp3?v=test-9.05',   text: '哇！已經挑戰到一半囉！超級無敵棒的啦！加油加油！' },
+    almost_10: { src: 'audio/almost_10.mp3?v=test-9.05', text: '哇啊！只剩下最後十個了！快破關啦！衝呀！' },
+    almost_5:  { src: 'audio/almost_5.mp3?v=test-9.05',  text: '太猛啦！只剩下最後五個囉！勝利就在眼前！加油！' },
+    complete:  { src: 'audio/complete.mp3?v=test-9.05',  text: '哇賽！恭喜過關啦！你真的超級無敵厲害！又賺到大把動腦獎金囉！太棒啦！' }
 };
+
+let audioCtx = null;
+function playCelebrationChime(type) {
+    if (isVoiceMuted) return;
+    try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === 'complete'
+            ? [523.25, 659.25, 783.99, 1046.50] // C5 E5 G5 C6 勝利和弦
+            : [659.25, 987.77];                 // E5 B5 輕快雙音上揚
+
+        notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            const start = now + i * (type === 'complete' ? 0.09 : 0.07);
+            const dur = type === 'complete' ? 0.28 : 0.16;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + dur + 0.02);
+        });
+    } catch (e) {}
+}
 
 const PRAISE_POOL = ['praise_01', 'praise_02', 'praise_03', 'praise_04'];
 const preloadedAudios = {};
@@ -150,6 +182,8 @@ function playPraiseClip(key) {
     if (isVoiceMuted) return;
     const item = AUDIO_FILES[key];
     if (!item) return;
+
+    playCelebrationChime(key === 'complete' ? 'complete' : 'milestone');
 
     try {
         const audio = preloadedAudios[key] || new Audio(item.src);
