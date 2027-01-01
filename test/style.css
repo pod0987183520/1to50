@@ -504,9 +504,9 @@ html.is-pwa-standalone #btn-header-install {
     margin: 0;
 }
 
-/* 第二行：計數器 (字級調大一級) */
+/* 第二行：計數器 (稍微縮小以釋放垂直空間) */
 .footer-counters {
-    font-size: clamp(16px, 4.5vw, 19px);
+    font-size: clamp(13px, 3.6vw, 15px);
     color: #a5d6a7;
     font-weight: 800;
     display: flex;
@@ -519,7 +519,7 @@ html.is-pwa-standalone #btn-header-install {
 
 .footer-counters strong {
     color: #80cbc4;
-    font-size: clamp(16px, 4.5vw, 19px);
+    font-size: clamp(13px, 3.6vw, 15px);
     font-weight: 900;
 }
 
@@ -1467,9 +1467,9 @@ html.is-pwa-standalone #btn-header-install {
 .timer {
     color: #86efac;
     font-variant-numeric: tabular-nums;
-    font-size: clamp(19px, 5vw, 22px);
+    font-size: clamp(15px, 4vw, 17px);
     font-weight: 900;
-    min-width: 108px;
+    min-width: 82px;
     text-align: right;
     white-space: nowrap;
     text-shadow: 0 0 10px rgba(134, 239, 172, 0.45);
@@ -1750,8 +1750,8 @@ html.is-pwa-standalone #btn-header-install {
         font-size: 22px;
     }
     .timer {
-        font-size: 18px;
-        min-width: 96px;
+        font-size: 15px;
+        min-width: 78px;
     }
     .target-hint,
     .btn-difficulty-square,
@@ -1795,10 +1795,10 @@ html.is-pwa-standalone #btn-header-install {
     }
 }
 
-/* 電腦版專屬：等比例微縮 5x5 方格與內文字級一號，並防止秒數被頂端列遮住 (手機與平板不受影響) */
+/* 電腦版專屬：取 v9.05 與 v9.06 中間尺寸，恢復舒適寬度防止頂端列重疊，同時不遮蔽秒數 */
 @media (min-width: 768px) {
     :root {
-        --board-width: min(94vw, calc(100dvh - 335px), 385px);
+        --board-width: min(94vw, calc(100dvh - 295px), 415px);
     }
     .main-container {
         justify-content: safe center;
@@ -1806,10 +1806,10 @@ html.is-pwa-standalone #btn-header-install {
         overflow-y: auto;
     }
     .grid-cell {
-        font-size: clamp(24px, 5.2vmin, 38px);
+        font-size: clamp(26px, 6.2vmin, 43px);
     }
     .grid-cell.three-digit {
-        font-size: clamp(18px, 4.2vmin, 29px);
+        font-size: clamp(20px, 4.8vmin, 33px);
     }
 }
 
