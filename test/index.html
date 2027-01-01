@@ -13,12 +13,12 @@
     <meta property="og:title" content="1到50測試版 - (陳新昱設計)">
     <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲（測試版），每日挑戰活化大腦！">
     <meta property="og:url" content="https://pod0987183520.github.io/1to50/test/">
-    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.02">
+    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.03">
 
-    <link rel="icon" href="z_img_app_192.png?v=test-9.02" type="image/png">
-    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.02">
-    <link rel="manifest" href="manifest.json?v=test-9.02">
-    <link rel="stylesheet" href="style.css?v=test-9.02">
+    <link rel="icon" href="z_img_app_192.png?v=test-9.03" type="image/png">
+    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.03">
+    <link rel="manifest" href="manifest.json?v=test-9.03">
+    <link rel="stylesheet" href="style.css?v=test-9.03">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與測試版 PWA 判斷
         (function() {
@@ -93,13 +93,12 @@
     <header class="app-header">
         <div class="header-content">
             <div class="header-brand">
-                <img src="z_img_app_192.png?v=test-9.02" alt="1到50測試版" class="header-mini-avatar">
+                <img src="z_img_app_192.png?v=test-9.03" alt="1到50測試版" class="header-mini-avatar">
                 <span class="header-brand-title">1到50測試版</span>
             </div>
 
             <div class="header-actions">
                 <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看累積獎金" onclick="openRewardModal()">💰 累計獎金 0元</button>
-                <button type="button" id="btn-header-restart" class="btn-header-icon" title="重新開局" onclick="confirmRestartNewGame()">🔄</button>
                 <button type="button" id="btn-header-install" class="btn-header-install" title="將 1到50測試版 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝</button>
                 <button type="button" id="btn-header-gear" class="btn-settings-gear" title="選擇難度設定" onclick="openDifficultyModal()">⚙️</button>
             </div>
@@ -138,17 +137,14 @@
                 </div>
             </div>
 
-            <!-- 右側群組：難度按鈕 + 排行榜與計時器 -->
+            <!-- 右側群組：螢光難度按鈕 + 排行榜與整數計時器 -->
             <div class="right-controls-group">
-                <div class="info-column">
-                    <span class="info-column-label">難度</span>
-                    <button type="button" id="difficultyBtn" class="btn-difficulty-square" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
-                        <span class="diff-square-icon">🎯</span>
-                    </button>
-                </div>
+                <button type="button" id="difficultyBtn" class="btn-difficulty-square" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
+                    <span class="diff-label-text">難度</span>
+                </button>
 
                 <div class="right-timer-box">
-                    <div id="timerDisplay" class="timer">⏱️ 0.00 秒</div>
+                    <div id="timerDisplay" class="timer">⏱️ 0 秒</div>
                     <button type="button" id="historyBtn" class="btn-history" title="查看歷史戰績與排行榜">📊</button>
                 </div>
             </div>
@@ -327,7 +323,7 @@
     <div id="resultModal" class="modal-overlay hidden">
         <div class="modal-content">
             <div class="modal-title">🎉 挑戰完成！</div>
-            <div id="finalScore" class="modal-score">本次成績：0.00 秒</div>
+            <div id="finalScore" class="modal-score">本次成績：0 秒</div>
             <div id="rewardSummaryBox" class="reward-summary-box"></div>
             <div id="rankMessage" class="modal-rank"></div>
             <div id="praiseMessage" class="modal-praise"></div>
@@ -375,12 +371,12 @@
         </div>
     </div>
 
-    <script src="game.js?v=test-9.02"></script>
+    <script src="game.js?v=test-9.03"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=test-9.02')
+                navigator.serviceWorker.register('sw.js?v=test-9.03')
                     .then(registration => console.log('1到50測試版 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });

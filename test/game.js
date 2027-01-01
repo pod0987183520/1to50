@@ -319,7 +319,7 @@ function calculateRankInHistory(currentScore, timestamp) {
     if (todayRank === 1) {
         todayHtml += `🏆 <strong>本日戰績：</strong><br>太厲害了！守住今天的冠軍寶座！`;
     } else {
-        const diffToFirst = (currentSeconds - todayBest).toFixed(2);
+        const diffToFirst = Math.max(0, Math.round(currentSeconds - todayBest));
         todayHtml += `🏆 <strong>本日第${convertToChinese(todayRank)}名：</strong><br>只要再快 ${diffToFirst} 秒<br>就可以達到第一名！`;
     }
     todayHtml += `</div>`;
@@ -332,11 +332,11 @@ function calculateRankInHistory(currentScore, timestamp) {
     const historyRank = allRecords.findIndex(item => item.timestamp === timestamp) + 1;
 
     if (isNewRecord) {
-        const oldBest = allRecords.length > 1 ? allRecords[1].score : null;
+        const oldBest = allRecords.length > 1 ? Math.round(parseFloat(allRecords[1].score)) : null;
         historyHtml += `📈 <strong>恭喜你刷新歷史紀錄 &lt;第一名&gt;</strong><br>`;
-        historyHtml += oldBest ? `(之前最佳成績為 ${oldBest} 秒)` : `(這是你的首戰紀錄喔！)`;
+        historyHtml += oldBest !== null ? `(之前最佳成績為 ${oldBest} 秒)` : `(這是你的首戰紀錄喔！)`;
     } else if (historyRank <= 5) {
-        const historyBest = parseFloat(allRecords[0].score);
+        const historyBest = Math.round(parseFloat(allRecords[0].score));
         historyHtml += `📈 <strong>歷史排行榜第${convertToChinese(historyRank)}名：</strong><br>你的最高紀錄為 ${historyBest} 秒！`;
     } else {
         historyHtml += `📈 <strong>歷史紀錄：</strong><br>快達到歷史排行榜囉！`;
@@ -470,7 +470,7 @@ function getElapsedMs() {
 function startTimerLoop() {
     clearInterval(timerInterval);
     sessionStartTime = performance.now();
-    timerInterval = setInterval(updateTimer, 30);
+    timerInterval = setInterval(updateTimer, 200);
 }
 
 function pauseTimerAndSave() {
@@ -609,17 +609,6 @@ function initGame() {
     updateDifficultyModal();
 }
 
-window.confirmRestartNewGame = function confirmRestartNewGame() {
-    unlockAudioOnGesture();
-    resetWakeLockIdleTimer();
-    const step = MODES[currentMode].step;
-    if (currentTarget > step && currentTarget <= step * TOTAL_CLICKS) {
-        const ok = confirm('確定要放棄目前進度，重新開一局嗎？');
-        if (!ok) return;
-    }
-    initGame();
-};
-
 function handleCellClick(cell) {
     if (cell.style.visibility === 'hidden') return;
     const currentVal = parseInt(cell.getAttribute('data-val'), 10);
@@ -672,7 +661,7 @@ function handleCellClick(cell) {
 
 function updateTimerDisplay(ms) {
     if (DOM.timer) {
-        DOM.timer.innerText = `⏱️ ${(ms / 1000).toFixed(2)} 秒`;
+        DOM.timer.innerText = `⏱️ ${Math.floor(ms / 1000)} 秒`;
     }
 }
 
@@ -687,7 +676,7 @@ function endGame() {
     clearInterval(timerInterval);
     clearSavedGameState();
 
-    const finalTime = (finalMs / 1000).toFixed(2);
+    const finalTime = String(Math.floor(finalMs / 1000));
     const nowTimestamp = Date.now();
 
     if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
@@ -915,7 +904,7 @@ window.openHistoryModal = function openHistoryModal() {
             : history.map((item, i) => `
                 <div style="display: flex; justify-content: space-between; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 16px;">
                     <span style="color: #cbd5e1;">第 ${history.length - i} 次 (${item.date || '未知'})</span>
-                    <strong style="color: #ffcc02;">${item.score} 秒</strong>
+                    <strong style="color: #ffcc02;">${Math.round(parseFloat(item.score))} 秒</strong>
                 </div>
             `).join('');
     }

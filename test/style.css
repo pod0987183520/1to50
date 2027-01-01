@@ -28,6 +28,7 @@
     --radius-md:     14px;
     --radius-lg:     22px;
     --radius-full:   9999px;
+    --board-width:   min(94vw, calc(100dvh - 240px), 430px);
 }
 
 * {
@@ -79,7 +80,8 @@ body {
 }
 
 .header-content {
-    max-width: 500px;
+    width: 100%;
+    max-width: var(--board-width);
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -210,8 +212,10 @@ html.is-pwa-standalone #btn-header-install {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 0 2px;
+    padding: 0;
     width: 100%;
+    max-width: var(--board-width);
+    margin: 0 auto;
     flex-shrink: 0;
 }
 
@@ -359,8 +363,8 @@ html.is-pwa-standalone #btn-header-install {
     display: grid;
     gap: 4px;
     width: 100%;
-    max-width: min(94vw, calc(100dvh - 240px), 430px);
-    max-height: min(94vw, calc(100dvh - 240px), 430px);
+    max-width: var(--board-width);
+    max-height: var(--board-width);
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
     margin: 0 auto;
@@ -411,12 +415,12 @@ html.is-pwa-standalone #btn-header-install {
    ========================================== */
 .divider-double {
     width: 100%;
-    max-width: 440px;
+    max-width: var(--board-width);
     display: flex;
     flex-direction: column;
     gap: 3px;
     margin: 2px auto;
-    padding: 0 4px;
+    padding: 0;
     flex-shrink: 0;
 }
 
@@ -1443,7 +1447,7 @@ html.is-pwa-standalone #btn-header-install {
 /* 接續殘局提示橫條 */
 .resume-banner {
     width: 100%;
-    max-width: 440px;
+    max-width: var(--board-width);
     background: rgba(16, 185, 129, 0.2);
     border: 1.5px solid #34d399;
     color: #d1fae5;
@@ -1452,6 +1456,7 @@ html.is-pwa-standalone #btn-header-install {
     padding: 4px 10px;
     border-radius: 10px;
     text-align: center;
+    margin: 0 auto;
     flex-shrink: 0;
     animation: fadeInDown 0.25s ease;
 }
@@ -1608,8 +1613,43 @@ html.is-pwa-standalone #btn-header-install {
     gap: 6px;
 }
 
+/* 右側「難度」按鈕：與左側「提示」等尺寸，深色底＋青藍螢光文字 */
+.btn-difficulty-square {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0b1e33 0%, #091729 100%);
+    border: 2.5px solid #38bdf8;
+    border-radius: 14px;
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    min-height: 66px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+    padding: 0;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.btn-difficulty-square:active {
+    transform: scale(0.94);
+    background: #0c2a47;
+}
+
+.diff-label-text {
+    font-size: clamp(22px, 6vw, 26px);
+    font-weight: 900;
+    color: #7dd3fc;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.95), 0 0 22px rgba(56, 189, 248, 0.65);
+}
+
 .right-timer-box {
-    height: 87px;
+    height: 66px;
     align-items: flex-end;
 }
 
@@ -1668,16 +1708,16 @@ html.is-pwa-standalone #btn-header-install {
         line-height: 1.0;
     }
     .btn-difficulty-square {
-        width: 54px;
+        width: 58px;
         height: 62px;
-        min-width: 54px;
+        min-width: 58px;
         min-height: 62px;
     }
-    .diff-square-icon {
-        font-size: 29px;
+    .diff-label-text {
+        font-size: 20px;
     }
     .right-timer-box {
-        height: 82px;
+        height: 62px;
     }
     .timer {
         font-size: 14px;
