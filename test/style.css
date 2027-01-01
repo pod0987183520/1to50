@@ -1795,6 +1795,24 @@ html.is-pwa-standalone #btn-header-install {
     }
 }
 
+/* 電腦版專屬：等比例微縮 5x5 方格與內文字級一號，並防止秒數被頂端列遮住 (手機與平板不受影響) */
+@media (min-width: 768px) {
+    :root {
+        --board-width: min(94vw, calc(100dvh - 335px), 385px);
+    }
+    .main-container {
+        justify-content: safe center;
+        padding-top: 6px;
+        overflow-y: auto;
+    }
+    .grid-cell {
+        font-size: clamp(24px, 5.2vmin, 38px);
+    }
+    .grid-cell.three-digit {
+        font-size: clamp(18px, 4.2vmin, 29px);
+    }
+}
+
 /* 動腦獎金彈窗 */
 .reward-modal-card {
     background: #0b1f13;

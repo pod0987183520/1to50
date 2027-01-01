@@ -18,7 +18,7 @@
     <link rel="icon" href="z_img_app_192.png?v=test-9.05" type="image/png">
     <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.05">
     <link rel="manifest" href="manifest.json?v=test-9.05">
-    <link rel="stylesheet" href="style.css?v=test-9.05">
+    <link rel="stylesheet" href="style.css?v=test-9.06">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與測試版 PWA 判斷
         (function() {
@@ -393,7 +393,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=test-9.05')
+                navigator.serviceWorker.register('sw.js?v=test-9.06')
                     .then(registration => console.log('1到50測試版 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });
