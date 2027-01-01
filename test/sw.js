@@ -1,12 +1,12 @@
-const CACHE_NAME = '1to50-test-pwa-cache-v9.00';
+const CACHE_NAME = '1to50-test-pwa-cache-v9.01';
 
 const ASSETS_TO_CACHE = [
   'index.html',
-  'style.css?v=test-9.00',
-  'game.js?v=test-9.00',
-  'manifest.json?v=test-9.00',
-  'z_img_app_192.png?v=test-9.00',
-  'z_img_app_512.png?v=test-9.00',
+  'style.css?v=test-9.01',
+  'game.js?v=test-9.01',
+  'manifest.json?v=test-9.01',
+  'z_img_app_192.png?v=test-9.01',
+  'z_img_app_512.png?v=test-9.01',
   'z_img_line.png',
   'audio/praise_01.mp3',
   'audio/praise_02.mp3',

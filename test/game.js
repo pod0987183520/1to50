@@ -1,12 +1,11 @@
 // ==========================================
-// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.00)
+// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.01)
 // ==========================================
 const STORAGE_PREFIX = '1to50_test_';
 const KEY_SAVED_MODE = STORAGE_PREFIX + 'saved_mode';
 const KEY_SAVED_STATE = STORAGE_PREFIX + 'saved_state';
 const KEY_VOICE_MUTED = STORAGE_PREFIX + 'voice_muted';
 const KEY_REWARD_BALANCE = STORAGE_PREFIX + 'reward_balance';
-const KEY_REWARD_PROFILE = STORAGE_PREFIX + 'reward_profile';
 const KEY_PWA_INSTALLED = STORAGE_PREFIX + 'pwa_installed';
 const KEY_VISITED_FLAG = STORAGE_PREFIX + 'visited_flag';
 const KEY_FEEDBACKS = STORAGE_PREFIX + 'feedbacks';
@@ -32,49 +31,8 @@ const MODES = {
 };
 let currentMode = 1;
 
-// Google Apps Script 後端 API 網址 (僅用於計數、反饋與家庭守護，絕不含銀行資料)
+// Google Apps Script 後端 API 網址 (僅用於計數、反饋與家庭守護)
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzFXNURbzrMozLkwZ5HlJDiTN9arH5Ihel2gGT2E4I7pjEzQ-RFmU3Cn8eE50LsCyXugQ/exec';
-
-// 台灣常見銀行與郵局代碼對照表 (公開資訊)
-const TAIWAN_BANKS = {
-    '004': '臺灣銀行',
-    '005': '土地銀行',
-    '006': '合作金庫',
-    '007': '第一銀行',
-    '008': '華南銀行',
-    '009': '彰化銀行',
-    '011': '上海商銀',
-    '012': '台北富邦',
-    '013': '國泰世華',
-    '016': '高雄銀行',
-    '017': '兆豐銀行',
-    '021': '花旗銀行',
-    '048': '王道銀行',
-    '050': '臺灣企銀',
-    '052': '渣打銀行',
-    '053': '台中銀行',
-    '054': '京城銀行',
-    '081': '匯豐銀行',
-    '102': '華泰銀行',
-    '103': '新光銀行',
-    '108': '陽信銀行',
-    '118': '板信銀行',
-    '147': '三信商銀',
-    '700': '中華郵政',
-    '803': '聯邦銀行',
-    '805': '遠東商銀',
-    '806': '元大銀行',
-    '807': '永豐銀行',
-    '808': '玉山銀行',
-    '809': '凱基銀行',
-    '810': '星展銀行',
-    '812': '台新銀行',
-    '816': '安泰銀行',
-    '822': '中國信託',
-    '823': '將來銀行',
-    '824': '連線銀行 (LINE Bank)',
-    '826': '樂天國際銀行'
-};
 
 const DOM = {
     grid: document.getElementById('gameGrid'),
@@ -298,72 +256,17 @@ function setRewardBalance(amount) {
     updateRewardUI();
 }
 
-function getRewardProfile() {
-    try {
-        const raw = localStorage.getItem(KEY_REWARD_PROFILE);
-        return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-        return null;
-    }
-}
-
-function getBankNameByCode(code) {
-    const clean = (code || '').trim();
-    if (!clean) return '';
-    return TAIWAN_BANKS[clean] || (clean.length === 3 ? `銀行代碼 ${clean}` : '');
-}
-
 function updateRewardUI() {
     const balance = getRewardBalance();
-    const profile = getRewardProfile();
     if (DOM.rewardHeaderBtn) {
         DOM.rewardHeaderBtn.innerText = `💰 ${balance}元`;
     }
     const modalBal = document.getElementById('rewardModalBalance');
-    if (modalBal) modalBal.innerText = `${balance} 元`;
-
-    const preview = document.getElementById('rewardAccountPreview');
-    if (preview) {
-        if (profile && profile.bankCode && profile.holderName) {
-            const bankName = getBankNameByCode(profile.bankCode);
-            const tail = profile.account ? `（末四碼 ${profile.account.slice(-4)}）` : '';
-            preview.innerText = `登記帳戶：${bankName} / ${profile.holderName}${tail}`;
-        } else {
-            preview.innerText = '尚未登記入帳銀行資料';
-        }
-    }
+    if (modalBal) modalBal.innerText = String(balance);
 }
-
-window.updateBankNamePreview = function updateBankNamePreview() {
-    const input = document.getElementById('bankCodeInput');
-    const badge = document.getElementById('bankNamePreview');
-    if (!input || !badge) return;
-    const code = input.value.replace(/\D/g, '').slice(0, 3);
-    input.value = code;
-    if (code.length < 3) {
-        badge.innerText = '請輸入3碼';
-        badge.style.color = '#bae6fd';
-    } else if (TAIWAN_BANKS[code]) {
-        badge.innerText = TAIWAN_BANKS[code];
-        badge.style.color = '#4ade80';
-    } else {
-        badge.innerText = `代碼 ${code}`;
-        badge.style.color = '#fde047';
-    }
-};
 
 window.openRewardModal = function openRewardModal() {
     updateRewardUI();
-    const profile = getRewardProfile();
-    const codeEl = document.getElementById('bankCodeInput');
-    const accEl = document.getElementById('bankAccountInput');
-    const nameEl = document.getElementById('bankHolderNameInput');
-    if (profile) {
-        if (codeEl) codeEl.value = profile.bankCode || '';
-        if (accEl) accEl.value = profile.account || '';
-        if (nameEl) nameEl.value = profile.holderName || '';
-    }
-    updateBankNamePreview();
     if (DOM.rewardModal) DOM.rewardModal.classList.remove('hidden');
 };
 
@@ -374,53 +277,6 @@ window.closeRewardModal = function closeRewardModal() {
 window.openRewardModalFromResult = function openRewardModalFromResult() {
     if (DOM.resultModal) DOM.resultModal.classList.add('hidden');
     openRewardModal();
-};
-
-window.saveRewardProfile = function saveRewardProfile() {
-    const code = (document.getElementById('bankCodeInput').value || '').replace(/\D/g, '').slice(0, 3);
-    const account = (document.getElementById('bankAccountInput').value || '').replace(/\D/g, '');
-    const holderName = (document.getElementById('bankHolderNameInput').value || '').trim();
-
-    if (code.length !== 3) {
-        alert('請輸入 3 碼銀行行號（例如：808 玉山銀行、700 中華郵政）！');
-        return;
-    }
-    if (!holderName) {
-        alert('請輸入您的戶名或姓名喔！');
-        return;
-    }
-
-    // 嚴格僅存本機瀏覽器，絕不上傳任何外部伺服器
-    const profile = {
-        bankCode: code,
-        bankName: getBankNameByCode(code),
-        account: account,
-        holderName: holderName,
-        updatedAt: Date.now()
-    };
-    localStorage.setItem(KEY_REWARD_PROFILE, JSON.stringify(profile));
-    updateRewardUI();
-    alert(`已儲存於本機手機！\n銀行：${profile.bankName}\n戶名：${profile.holderName}\n\n（提醒：此資料僅存在這台手機本機，不會上傳網路。）`);
-};
-
-window.requestRewardWithdraw = function requestRewardWithdraw() {
-    const balance = getRewardBalance();
-    const profile = getRewardProfile();
-    if (balance <= 0) {
-        alert('目前累積獎金為 0 元，先完成一局挑戰就可以累積動腦獎金喔！');
-        return;
-    }
-    if (!profile || !profile.bankCode || !profile.holderName) {
-        alert('請先在上方填寫並儲存您的銀行行號與姓名喔！');
-        return;
-    }
-    alert(
-        `🎉 累積獎金：${balance} 元\n` +
-        `登記銀行：${profile.bankName}\n` +
-        `戶名：${profile.holderName}\n\n` +
-        `這筆紀錄已完整保存在您的手機裡！\n` +
-        `（小提醒：本 App 為防失智動腦訓練趣味激勵設計，非真實匯款系統，您可以拿給家人看，一起為您的堅持鼓掌喔！）`
-    );
 };
 
 // 輔助函式：數字轉國字
@@ -841,18 +697,14 @@ function endGame() {
     const newBalance = getRewardBalance() + earned;
     setRewardBalance(newBalance);
 
-    const profile = getRewardProfile();
     if (DOM.rewardSummaryBox) {
-        const accountLine = (profile && profile.bankCode && profile.holderName)
-            ? `入帳帳戶：<strong>${getBankNameByCode(profile.bankCode)} / ${profile.holderName}</strong><br>`
-            : `💡 尚未登記銀行帳戶，點下方按鈕即可設定！<br>`;
         const upgradeTip = currentMode < 7
             ? `🔥 挑戰更高倍數（×7 倍數）每局可賺 <strong>70 元</strong>！`
             : `👑 太強了！您正在挑戰最高獎金難度（每局 <strong>70 元</strong>）！`;
         DOM.rewardSummaryBox.innerHTML =
-            `💰 本局賺得：<strong>+${earned} 元</strong><br>` +
-            `🏦 目前累積：<strong>${newBalance} 元</strong><br>` +
-            accountLine +
+            `🎉 本局獲得：<strong>+${earned} 元</strong><br>` +
+            `💰 你已獲得 <strong>${newBalance} 元</strong>的獎金<br>` +
+            `🏛️ 獎金由銀髮失智預防協會提供<br>` +
             upgradeTip;
     }
 
@@ -1121,6 +973,7 @@ window.addEventListener('pagehide', () => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
+    try { localStorage.removeItem(STORAGE_PREFIX + 'reward_profile'); } catch (e) {}
     updatePWAInstallVisibility();
     initAudioSystem();
     updateRewardUI();

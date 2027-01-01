@@ -1666,105 +1666,75 @@ html.is-pwa-standalone #btn-header-install {
     vertical-align: middle;
 }
 
-/* 頁尾初衷說明按鈕 */
-.btn-footer-info {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fde68a;
-    font-size: clamp(13px, 3.6vw, 15px);
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(251, 191, 36, 0.55);
-    cursor: pointer;
-    white-space: nowrap;
-    line-height: 1.2;
-}
-
-.btn-footer-info:active {
-    transform: scale(0.95);
-}
-
-.footer-design-bar {
-    flex-wrap: wrap;
-    row-gap: 4px;
-}
-
-/* 動腦獎金帳戶彈窗 */
+/* 動腦獎金彈窗 */
 .reward-modal-card {
     background: #0b1f13;
     border: 2.5px solid #fbbf24;
     box-shadow: 0 0 32px rgba(251, 191, 36, 0.25);
-    text-align: left;
-    padding: 20px 16px;
+    text-align: center;
+    padding: 22px 18px;
 }
 
 .reward-balance-panel {
     background: linear-gradient(135deg, #422006 0%, #713f12 100%);
     border: 2px solid #facc15;
     border-radius: 14px;
-    padding: 12px;
+    padding: 18px 14px;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
-.reward-balance-label {
-    font-size: 15px;
-    font-weight: 800;
+.reward-balance-headline {
+    font-size: 24px;
+    font-weight: 900;
     color: #fef08a;
+    line-height: 1.4;
 }
 
-.reward-balance-amount {
-    font-size: 36px;
+.reward-balance-inline {
+    font-size: 38px;
     font-weight: 900;
     color: #ffffff;
     text-shadow: 0 2px 10px rgba(250, 204, 21, 0.55);
-    margin: 2px 0;
+    padding: 0 4px;
 }
 
-.reward-account-preview {
-    font-size: 14px;
-    font-weight: 700;
+.reward-sponsor-line {
+    font-size: 16px;
+    font-weight: 800;
     color: #fde68a;
-    word-break: break-word;
+    margin-top: 8px;
 }
 
 .reward-story-box {
     background: #132e1c;
     border: 1.5px solid #2e7d32;
     border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    text-align: left;
 }
 
 .reward-story-title {
     font-size: 16px;
     font-weight: 900;
     color: #4ade80;
-    margin-bottom: 4px;
-}
-
-.reward-story-box p {
-    font-size: 14px;
-    color: #e2e8f0;
-    line-height: 1.45;
     margin-bottom: 8px;
+    text-align: center;
 }
 
 .reward-rate-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    gap: 8px;
 }
 
 .reward-rate-item {
     background: #0b1f13;
     border: 1px solid #2e7d32;
     border-radius: 8px;
-    padding: 5px 8px;
-    font-size: 14px;
+    padding: 6px 8px;
+    font-size: 15px;
     color: #cbd5e1;
     text-align: center;
 }
@@ -1776,103 +1746,6 @@ html.is-pwa-standalone #btn-header-install {
 .reward-rate-item.highlight {
     border-color: #fbbf24;
     background: rgba(251, 191, 36, 0.12);
-}
-
-.reward-form-box {
-    background: #132e1c;
-    border: 1.5px solid #38bdf8;
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 12px;
-}
-
-.reward-form-title {
-    font-size: 16px;
-    font-weight: 900;
-    color: #7dd3fc;
-    margin-bottom: 8px;
-}
-
-.form-item-compact {
-    margin-bottom: 10px;
-}
-
-.form-label-sm {
-    display: block;
-    font-size: 14px;
-    font-weight: 800;
-    color: #f8fafc;
-    margin-bottom: 4px;
-}
-
-.bank-code-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.bank-code-row .form-input {
-    width: 130px;
-    flex-shrink: 0;
-}
-
-.bank-name-badge {
-    flex: 1;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid #38bdf8;
-    color: #bae6fd;
-    font-size: 14px;
-    font-weight: 800;
-    padding: 8px 10px;
-    border-radius: 10px;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.reward-btn-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-}
-
-.btn-save-reward,
-.btn-withdraw-reward {
-    flex: 1;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 8px;
-    font-size: 15px;
-    font-weight: 900;
-    cursor: pointer;
-    color: #ffffff;
-}
-
-.btn-save-reward {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    box-shadow: 0 3px 0 #075985;
-}
-
-.btn-withdraw-reward {
-    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-    box-shadow: 0 3px 0 #78350f;
-}
-
-.btn-save-reward:active,
-.btn-withdraw-reward:active {
-    transform: translateY(2px);
-}
-
-.reward-disclaimer-box {
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px dashed rgba(148, 163, 184, 0.55);
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: #cbd5e1;
-    margin-bottom: 10px;
 }
 
 /* 結算彈窗獎金摘要區塊 */

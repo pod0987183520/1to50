@@ -13,12 +13,12 @@
     <meta property="og:title" content="1到50測試版 - (陳新昱設計)">
     <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲（測試版），每日挑戰活化大腦！">
     <meta property="og:url" content="https://pod0987183520.github.io/1to50/test/">
-    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.00">
+    <meta property="og:image" content="https://pod0987183520.github.io/1to50/test/z_img_app_512.png?v=test-9.01">
 
-    <link rel="icon" href="z_img_app_192.png?v=test-9.00" type="image/png">
-    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.00">
-    <link rel="manifest" href="manifest.json?v=test-9.00">
-    <link rel="stylesheet" href="style.css?v=test-9.00">
+    <link rel="icon" href="z_img_app_192.png?v=test-9.01" type="image/png">
+    <link rel="apple-touch-icon" href="z_img_app_192.png?v=test-9.01">
+    <link rel="manifest" href="manifest.json?v=test-9.01">
+    <link rel="stylesheet" href="style.css?v=test-9.01">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與測試版 PWA 判斷
         (function() {
@@ -93,12 +93,12 @@
     <header class="app-header">
         <div class="header-content">
             <div class="header-brand">
-                <img src="z_img_app_192.png?v=test-9.00" alt="1到50測試版" class="header-mini-avatar">
+                <img src="z_img_app_192.png?v=test-9.01" alt="1到50測試版" class="header-mini-avatar">
                 <span class="header-brand-title">1到50測試版</span>
             </div>
 
             <div class="header-actions">
-                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看動腦獎金帳戶" onclick="openRewardModal()">💰 0元</button>
+                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看累積獎金" onclick="openRewardModal()">💰 0元</button>
                 <button type="button" id="btn-header-voice" class="btn-header-icon" title="切換鼓勵語音" onclick="toggleVoiceMute()">🔊</button>
                 <button type="button" id="btn-header-restart" class="btn-header-icon" title="重新開局" onclick="confirmRestartNewGame()">🔄</button>
                 <button type="button" id="btn-header-install" class="btn-header-install" title="將 1到50測試版 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝</button>
@@ -186,7 +186,6 @@
             <div class="footer-design-bar">
                 <span class="footer-design-text">App設計:陳新昱</span>
                 <button type="button" class="btn-footer-suggest" onclick="openFeedbackModal()" title="點擊向陳新昱提供寶貴建議">💡 我想建議</button>
-                <button type="button" class="btn-footer-info" onclick="openRewardModal()" title="查看獎金與初衷說明">ℹ️ 初衷說明</button>
             </div>
         </footer>
 
@@ -299,55 +298,25 @@
         </div>
     </div>
 
-    <!-- 💰 動腦獎金帳戶彈窗 -->
+    <!-- 💰 動腦獎金彈窗 -->
     <div id="rewardModal" class="modal-overlay hidden">
         <div class="modal-card reward-modal-card">
             <button type="button" class="btn-modal-close-x" title="關閉視窗" onclick="closeRewardModal()">✕</button>
-            <div class="modal-title" style="color: #ffcc02;">💰 動腦獎金帳戶</div>
+            <div class="modal-title" style="color: #ffcc02;">💰 累積動腦獎金</div>
 
             <div class="reward-balance-panel">
-                <div class="reward-balance-label">目前累積動腦獎金</div>
-                <div id="rewardModalBalance" class="reward-balance-amount">0 元</div>
-                <div id="rewardAccountPreview" class="reward-account-preview">尚未登記入帳銀行資料</div>
+                <div class="reward-balance-headline">你已獲得 <span id="rewardModalBalance" class="reward-balance-inline">0</span> 元的獎金</div>
+                <div class="reward-sponsor-line">獎金由銀髮失智預防協會提供</div>
             </div>
 
             <div class="reward-story-box">
-                <div class="reward-story-title">政府鼓勵長輩動腦初衷</div>
-                <p>為了降低長輩失智的發生頻率，政府鼓勵大家天天動腦訓練腦力！只要花小錢鼓勵長輩持續挑戰，就能避免未來長照花費更多社會資源。難度越高，每局獎金越多喔！</p>
+                <div class="reward-story-title">各難度過關獎金</div>
                 <div class="reward-rate-grid">
                     <div class="reward-rate-item">標準 ×1：<strong>10元</strong></div>
                     <div class="reward-rate-item">×2 倍數：<strong>20元</strong></div>
                     <div class="reward-rate-item">×5 倍數：<strong>50元</strong></div>
                     <div class="reward-rate-item highlight">×7 倍數：<strong>70元</strong></div>
                 </div>
-            </div>
-
-            <div class="reward-form-box">
-                <div class="reward-form-title">登記入帳帳戶（僅存在本機手機）</div>
-                <div class="form-item-compact">
-                    <label class="form-label-sm" for="bankCodeInput">銀行行號（3碼）</label>
-                    <div class="bank-code-row">
-                        <input type="tel" id="bankCodeInput" class="form-input" maxlength="3" placeholder="例如：808 或 700" oninput="updateBankNamePreview()">
-                        <span id="bankNamePreview" class="bank-name-badge">請輸入3碼</span>
-                    </div>
-                </div>
-                <div class="form-item-compact">
-                    <label class="form-label-sm" for="bankAccountInput">銀行帳號</label>
-                    <input type="tel" id="bankAccountInput" class="form-input" placeholder="請輸入帳號數字">
-                </div>
-                <div class="form-item-compact">
-                    <label class="form-label-sm" for="bankHolderNameInput">戶名 / 姓名</label>
-                    <input type="text" id="bankHolderNameInput" class="form-input" placeholder="例如：王大明">
-                </div>
-                <div class="reward-btn-row">
-                    <button type="button" class="btn-save-reward" onclick="saveRewardProfile()">💾 儲存帳戶資料</button>
-                    <button type="button" class="btn-withdraw-reward" onclick="requestRewardWithdraw()">💵 申請領出現金</button>
-                </div>
-            </div>
-
-            <div class="reward-disclaimer-box">
-                <strong>ℹ️ 防失智訓練 App 初衷說明</strong><br>
-                本工具為防失智動腦訓練專用，僅分享予認識的朋友、日照或長照機構使用。畫面中之「動腦獎金」與「銀行帳戶登記」屬鼓勵長輩持續挑戰之趣味激勵設計，非真實政府補助或實際匯款。您填寫的任何資料僅儲存在這台手機瀏覽器本機內，絕不會上傳至任何伺服器。
             </div>
 
             <button type="button" class="btn-close" onclick="closeRewardModal()">關閉</button>
@@ -362,7 +331,7 @@
             <div id="rewardSummaryBox" class="reward-summary-box"></div>
             <div id="rankMessage" class="modal-rank"></div>
             <div id="praiseMessage" class="modal-praise"></div>
-            <button type="button" class="btn-withdraw-inline" onclick="openRewardModalFromResult()">💵 領出現金 / 查看獎金帳戶</button>
+            <button type="button" class="btn-withdraw-inline" onclick="openRewardModalFromResult()">💰 查看累積獎金</button>
             <button type="button" id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
         </div>
     </div>
@@ -406,12 +375,12 @@
         </div>
     </div>
 
-    <script src="game.js?v=test-9.00"></script>
+    <script src="game.js?v=test-9.01"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=test-9.00')
+                navigator.serviceWorker.register('sw.js?v=test-9.01')
                     .then(registration => console.log('1到50測試版 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });
