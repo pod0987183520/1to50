@@ -8,17 +8,17 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>1~50遊戲 - 延緩失智健腦訓練</title>
-    
+    <title>1~50遊戲 - 延緩失智健腦訓練 (V5.0 正式版)</title>
+
     <meta property="og:title" content="1~50遊戲 - (陳新昱設計)">
     <meta property="og:description" content="預防長輩失智的專用腦力訓練遊戲，每日挑戰活化大腦！">
     <meta property="og:url" content="https://pod0987183520.github.io/1to50/">
-    <meta property="og:image" content="https://pod0987183520.github.io/1to50/z_img_app_512.png?v=8.01">
+    <meta property="og:image" content="https://pod0987183520.github.io/1to50/z_img_app_512.png?v=5.0">
 
-    <link rel="icon" href="z_img_app_192.png?v=8.01" type="image/png">
-    <link rel="apple-touch-icon" href="z_img_app_192.png?v=8.01">
-    <link rel="manifest" href="manifest.json?v=8.01">
-    <link rel="stylesheet" href="style.css?v=8.01">
+    <link rel="icon" href="z_img_app_192.png?v=5.0" type="image/png">
+    <link rel="apple-touch-icon" href="z_img_app_192.png?v=5.0">
+    <link rel="manifest" href="manifest.json?v=5.0">
+    <link rel="stylesheet" href="style.css?v=5.0">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與 PWA 判斷
         (function() {
@@ -46,7 +46,7 @@
 </head>
 <body>
 
-    <!-- LINE 內嵌瀏覽器跳出導引彈窗 (防呆圖文教學) -->
+    <!-- LINE 內嵌瀏覽器跳出導引彈窗 -->
     <div id="lineGuideModal" class="guide-modal hidden">
         <div class="line-title">⚠️ 請在瀏覽器中開啟</div>
         <div class="line-steps">
@@ -68,7 +68,7 @@
                 <div style="background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; border-radius: 8px; padding: 10px; margin-top: 12px;">
                     <p style="font-size: 15px; color: #fef08a; margin: 0; line-height: 1.5;">
                         💡 <strong>若在 LINE 中開啟：</strong><br>
-                        請點右上角 <strong>「⋮」</strong> ➜ 點選 <strong>「在預設瀏覽器中開啟」</strong>（Chrome），即可一鍵安裝到桌面！
+                        請點右上角 <strong>「⋮」</strong> ➜ 點選 <strong>「在預設瀏覽器中開啟」</strong>（Chrome），即可一鍵安裝「1~50遊戲」到桌面！
                     </p>
                 </div>
             </div>
@@ -83,57 +83,73 @@
             <div class="guide-steps-box">
                 <p>1. 點擊瀏覽器最下方的 <strong>「分享」圖示 📤</strong></p>
                 <p>2. 往下滑動，點選 <strong>「加入主畫面」 ➕</strong></p>
-                <p>3. 點擊右上角 <strong>「新增」</strong> 即可在桌面秒開使用！</p>
+                <p>3. 點擊右上角 <strong>「新增」</strong> 即可在桌面開啟「1~50遊戲」！</p>
             </div>
             <button class="btn-primary-close" style="margin-top: 18px;" onclick="document.getElementById('iosInstallModal').classList.add('hidden')">我知道了 👍</button>
         </div>
     </div>
 
-    <!-- 頂部極簡導覽列 (左側: 代表性 Icon + 1~50遊戲 / 右側: 安裝App按鈕 + 齒輪圖形) -->
+    <!-- 頂部導覽列 (放大 Q版頭像 + 放大累計獎金 + 安裝 + 放大齒輪) -->
     <header class="app-header">
         <div class="header-content">
-            <div class="header-brand">
-                <img src="z_img_app_192.png?v=7.00" alt="1~50遊戲" class="header-mini-avatar">
-                <span class="header-brand-title">1~50遊戲</span>
+            <div class="header-left-group">
+                <img src="z_img_app_192.png?v=5.0" alt="1~50遊戲" class="header-mini-avatar">
+                <button type="button" id="btn-header-reward" class="btn-header-reward" title="查看累積獎金" onclick="openRewardModal()">💰 累計獎金 0元</button>
             </div>
 
-            <!-- 頂端列右側按鈕群：安裝App 按鈕 + 齒輪設定 -->
             <div class="header-actions">
-                <button id="btn-header-install" class="btn-header-install" title="將 1~50遊戲 安裝至桌面" onclick="triggerPWAInstall()">📲 安裝App</button>
-                <button id="btn-header-gear" class="btn-settings-gear" title="選擇難度設定" onclick="openDifficultyModal()">⚙️</button>
+                <button type="button" id="btn-header-install" class="btn-header-install" title="將 1~50遊戲 安裝至桌面" onclick="triggerPWAInstall()">安裝</button>
+                <button type="button" id="btn-header-gear" class="btn-settings-gear" title="開啟系統設定" onclick="openSettingsModal()">⚙️</button>
             </div>
         </div>
     </header>
 
     <!-- 主容器 -->
     <main class="main-container">
-        
-        <!-- 頂部資訊列：左側提醒指示 + 右側難度設定與計時排行榜 -->
+
+        <!-- 接續殘局提示條 -->
+        <div id="resumeBanner" class="resume-banner hidden">
+            <span>✅ 已為您接續上次未完成的進度</span>
+        </div>
+
+        <!-- 計時列 (靠右對齊於難度與紀錄上方，保留左側與直式加法呼吸空間) -->
+        <div class="timer-row">
+            <div id="timerDisplay" class="timer" aria-label="計時秒數">⏱️ 0 秒</div>
+        </div>
+
+        <!-- 5 欄等寬資訊列 (與下方 5x5 格子完全齊平對齊) -->
         <div class="info-bar">
-            <!-- 左側：上方「提醒」標籤 + 下方目標數字方框 -->
-            <div class="info-column">
-                <span class="info-column-label">提醒</span>
-                <div id="hintDisplay" class="target-hint" title="目前應點選的目標數字">
-                    <span id="hintNumber" class="hint-number">1</span>
+            <!-- 第 1 格：提示翻牌按鈕 -->
+            <button type="button" id="hintDisplay" class="target-hint hint-masked info-slot-1" onclick="revealHint()" title="點擊一下查看目標數字">
+                <span id="hintNumber" class="hint-number hint-label-text">提示</span>
+            </button>
+
+            <!-- 第 2 至 3 格：無框直式加法計算式 (從第 2 格左側展開) -->
+            <div class="vertical-calc-wrap info-slot-23">
+                <div id="verticalCalcBox" class="vertical-calc-box" aria-label="直式加法計算提示">
+                    <div class="calc-row calc-augend">
+                        <span id="calcAugend">0</span>
+                    </div>
+                    <div class="calc-row calc-addend">
+                        <span class="calc-op">+</span>
+                        <span id="calcAddend">1</span>
+                    </div>
+                    <div class="calc-line"></div>
+                    <div class="calc-row calc-answer">
+                        <span id="calcAnswerMask">?</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- 右側群組：上方「難度」標籤+放大靶心按鈕 + 排行榜與計時器 (靠右對齊) -->
-            <div class="right-controls-group">
-                <!-- 難度直列群組：上方標籤 + 下方放大靶心正方形按鈕 -->
-                <div class="info-column">
-                    <span class="info-column-label">難度</span>
-                    <button id="difficultyBtn" class="btn-difficulty-square" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
-                        <span class="diff-square-icon">🎯</span>
-                    </button>
-                </div>
-                
-                <!-- 計時器 + 歷史戰績(排行榜)按鈕 -->
-                <div class="right-timer-box">
-                    <div id="timerDisplay" class="timer">⏱️ 0.00 秒</div>
-                    <button id="historyBtn" class="btn-history" title="查看歷史戰績與排行榜">📊</button>
-                </div>
-            </div>
+            <!-- 第 4 格：螢光「難度」按鈕 -->
+            <button type="button" id="difficultyBtn" class="btn-difficulty-square info-slot-4" onclick="openDifficultyModal()" title="點擊切換遊戲難度">
+                <span class="diff-label-text">難度</span>
+            </button>
+
+            <!-- 第 5 格：螢光「紀錄」按鈕 -->
+            <button type="button" id="historyBtn" class="btn-history-square info-slot-5" title="查看歷史戰績與排行榜">
+                <span class="history-label-text">紀錄</span>
+            </button>
         </div>
 
         <!-- 5x5 上方雙分隔線 -->
@@ -153,7 +169,7 @@
             <div class="divider-line"></div>
         </div>
 
-        <!-- 底部版權與遊玩統計 (安全排版：按鈕移至最底端防止誤觸) -->
+        <!-- 底部版權與遊玩統計 -->
         <footer class="app-footer">
             <div class="footer-counters">
                 <span>累積遊玩：<strong id="totalPlays">0</strong> 次</span>
@@ -168,123 +184,155 @@
 
     </main>
 
-    <!-- 設定與家庭守護彈窗 (難度選擇 + 晚輩守護儀表板) -->
+    <!-- 獨立難度選擇彈窗 (由第 4 格「難度」按鈕開啟) -->
     <div id="difficultyModal" class="modal-overlay hidden">
+        <div class="modal-content difficulty-modal-content">
+            <div class="modal-title" style="color: #7dd3fc;">🎯 選擇挑戰難度</div>
+            <div class="diff-sponsor-banner">🏛️ 獎金由銀髮失智預防協會提供</div>
+
+            <div class="difficulty-options">
+                <div class="difficulty-option" id="diff-x1" data-step="1">
+                    <div class="diff-label-row">
+                        <span class="diff-label">標準模式</span>
+                        <span class="diff-bonus-text">過關獎金 10元</span>
+                    </div>
+                    <div class="diff-desc">整數 1, 2, 3 … 50｜共需點擊 50 次</div>
+                </div>
+                <div class="difficulty-option" id="diff-x2" data-step="2">
+                    <div class="diff-label-row">
+                        <span class="diff-label">× 2 倍數</span>
+                        <span class="diff-bonus-text">過關獎金 20元</span>
+                    </div>
+                    <div class="diff-desc">2, 4, 6 … 100｜共需點擊 50 次</div>
+                </div>
+                <div class="difficulty-option" id="diff-x5" data-step="5">
+                    <div class="diff-label-row">
+                        <span class="diff-label">× 5 倍數</span>
+                        <span class="diff-bonus-text">過關獎金 50元</span>
+                    </div>
+                    <div class="diff-desc">5, 10, 15 … 250｜共需點擊 50 次</div>
+                </div>
+                <div class="difficulty-option" id="diff-x7" data-step="7">
+                    <div class="diff-label-row">
+                        <span class="diff-label">× 7 倍數</span>
+                        <span class="diff-bonus-text">過關獎金 70元</span>
+                    </div>
+                    <div class="diff-desc">7, 14, 21 … 350｜共需點擊 50 次</div>
+                </div>
+            </div>
+
+            <button type="button" id="closeDifficultyBtn" class="btn-close" style="margin-top: 14px;" onclick="closeDifficultyModal()">關閉</button>
+        </div>
+    </div>
+
+    <!-- 獨立系統設定彈窗 (由右上角 ⚙️ 開啟：鼓勵語音音效 + 家庭守護) -->
+    <div id="settingsModal" class="modal-overlay hidden">
         <div class="modal-content settings-modal-content">
-            <!-- 頂端分頁切換 (Tabs) -->
-            <div class="modal-tabs">
-                <button type="button" id="tab-btn-diff" class="tab-btn active" onclick="switchSettingsTab('diff')">🎯 難度設定</button>
-                <button type="button" id="tab-btn-family" class="tab-btn" onclick="switchSettingsTab('family')">👨‍👩‍👧 家庭守護</button>
+            <div class="modal-title" style="color: #4ade80;">⚙️ 系統設定</div>
+
+            <!-- 區塊 1：鼓勵語音音效開關 -->
+            <div class="settings-voice-row" style="margin-top: 0; margin-bottom: 14px;">
+                <span class="settings-voice-label">🔊 鼓勵語音音效</span>
+                <button type="button" id="btn-settings-voice" class="btn-settings-voice" onclick="toggleVoiceMute()">🔊 開啟中</button>
             </div>
 
-            <!-- Tab 1: 難度選擇分頁 -->
-            <div id="tab-content-diff" class="tab-content-panel">
-                <div class="difficulty-options">
-                    <div class="difficulty-option" id="diff-x1" data-step="1">
-                        <div class="diff-label">標準模式</div>
-                        <div class="diff-desc">整數 1, 2, 3 … 50<br>共需點擊 50 次</div>
-                    </div>
-                    <div class="difficulty-option" id="diff-x2" data-step="2">
-                        <div class="diff-label">× 2 倍數</div>
-                        <div class="diff-desc">2, 4, 6 … 100<br>共需點擊 50 次</div>
-                    </div>
-                    <div class="difficulty-option" id="diff-x5" data-step="5">
-                        <div class="diff-label">× 5 倍數</div>
-                        <div class="diff-desc">5, 10, 15 … 250<br>共需點擊 50 次</div>
-                    </div>
-                    <div class="difficulty-option" id="diff-x7" data-step="7">
-                        <div class="diff-label">× 7 倍數</div>
-                        <div class="diff-desc">7, 14, 21 … 350<br>共需點擊 50 次</div>
-                    </div>
+            <!-- 區塊 2：家庭守護 -->
+            <div id="familyDashboardView" class="family-view-block hidden">
+                <div class="family-status-header">
+                    <div class="family-email-badge">📧 <span id="dashFamilyEmail">family@gmail.com</span></div>
+                    <button type="button" class="btn-sm-edit" onclick="showFamilyConfigForm()" title="修改綁定設定">⚙️ 設定</button>
+                </div>
+                <div id="eldersCardsContainer" class="elders-cards-container">
+                    <div class="family-loading">載入長輩動態中... ⏳</div>
+                </div>
+                <div class="dash-actions-bar">
+                    <button type="button" class="btn-refresh-dash" onclick="fetchFamilyStatus(true)">🔄 重新整理長輩動態</button>
                 </div>
             </div>
 
-            <!-- Tab 2: 家庭守護分頁 (長輩狀態儀表板 / 身分設定) -->
-            <div id="tab-content-family" class="tab-content-panel hidden">
-                
-                <!-- 子視圖 A：晚輩守護儀表板 (長輩今日動態) -->
-                <div id="familyDashboardView" class="family-view-block hidden">
-                    <div class="family-status-header">
-                        <div class="family-email-badge">📧 <span id="dashFamilyEmail">family@gmail.com</span></div>
-                        <button type="button" class="btn-sm-edit" onclick="showFamilyConfigForm()" title="修改綁定設定">⚙️ 設定</button>
-                    </div>
-
-                    <div id="eldersCardsContainer" class="elders-cards-container">
-                        <!-- 長輩卡片將由 JS 動態渲染 (爸爸 / 媽媽) -->
-                        <div class="family-loading">載入長輩動態中... ⏳</div>
-                    </div>
-
-                    <div class="dash-actions-bar">
-                        <button type="button" class="btn-refresh-dash" onclick="fetchFamilyStatus(true)">🔄 重新整理長輩動態</button>
-                    </div>
+            <div id="familyElderView" class="family-view-block hidden">
+                <div class="elder-status-card">
+                    <div class="elder-avatar" id="elderAvatarIcon">👨</div>
+                    <h3 class="elder-role-title" id="elderRoleTitle">爸爸的手機 (訓練模式)</h3>
+                    <p class="elder-desc">已成功綁定家庭關心群組！每次完成遊戲時，系統將自動同步今日動態給晚輩。</p>
+                    <div class="elder-email-info">綁定信箱：<strong id="elderBoundEmail">-</strong></div>
+                    <button type="button" class="btn-modify-binding" onclick="showFamilyConfigForm()">變更身分或信箱</button>
                 </div>
-
-                <!-- 子視圖 B：長輩機綁定提示 -->
-                <div id="familyElderView" class="family-view-block hidden">
-                    <div class="elder-status-card">
-                        <div class="elder-avatar" id="elderAvatarIcon">👨</div>
-                        <h3 class="elder-role-title" id="elderRoleTitle">爸爸的手機 (訓練模式)</h3>
-                        <p class="elder-desc">已成功綁定家庭關心群組！每次完成遊戲時，系統將自動同步今日動態給晚輩。</p>
-                        <div class="elder-email-info">綁定信箱：<strong id="elderBoundEmail">-</strong></div>
-                        <button type="button" class="btn-modify-binding" onclick="showFamilyConfigForm()">變更身分或信箱</button>
-                    </div>
-                </div>
-
-                <!-- 子視圖 C：家庭設定表單 (綁定 Email + 角色單選) -->
-                <div id="familyFormView" class="family-view-block">
-                    <div class="family-form-box">
-                        <div class="form-title-group">
-                            <span class="form-icon">👨‍👩‍👧</span>
-                            <span class="form-title-text">家庭守護與動態同步</span>
-                        </div>
-                        <p class="form-tips">全家輸入同一個 Gmail，長輩動腦訓練，晚輩隨時掌握！</p>
-
-                        <div class="form-item">
-                            <label class="form-label-lg" for="familyInputEmail">1. 晚輩的 Gmail 信箱：</label>
-                            <input type="email" id="familyInputEmail" class="form-input-lg" placeholder="例如：family520@gmail.com" autocomplete="email">
-                        </div>
-
-                        <div class="form-item">
-                            <label class="form-label-lg">2. 這台手機是誰在使用？</label>
-                            <div class="role-selector-grid">
-                                <label class="role-option-card">
-                                    <input type="radio" name="familyRole" value="father" id="roleFather">
-                                    <div class="role-card-body">
-                                        <span class="role-emoji">👨</span>
-                                        <span class="role-name">爸爸</span>
-                                        <span class="role-sub">長輩訓練</span>
-                                    </div>
-                                </label>
-                                <label class="role-option-card">
-                                    <input type="radio" name="familyRole" value="mother" id="roleMother">
-                                    <div class="role-card-body">
-                                        <span class="role-emoji">👩</span>
-                                        <span class="role-name">媽媽</span>
-                                        <span class="role-sub">長輩訓練</span>
-                                    </div>
-                                </label>
-                                <label class="role-option-card">
-                                    <input type="radio" name="familyRole" value="junior" id="roleJunior">
-                                    <div class="role-card-body">
-                                        <span class="role-emoji">🧑</span>
-                                        <span class="role-name">晚輩</span>
-                                        <span class="role-sub">守護關心</span>
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-btn-group">
-                            <button type="button" class="btn-save-family" onclick="saveFamilyConfig()">💾 儲存並綁定</button>
-                            <button type="button" id="btnCancelFamilyForm" class="btn-cancel-family hidden" onclick="cancelFamilyForm()">取消</button>
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
-            <!-- 彈窗底部統一關閉按鈕 -->
-            <button id="closeDifficultyBtn" class="btn-close" style="margin-top: 16px;" onclick="closeDifficultyModal()">關閉</button>
+            <div id="familyFormView" class="family-view-block">
+                <div class="family-form-box">
+                    <div class="form-title-group">
+                        <span class="form-icon">👨‍👩‍👧</span>
+                        <span class="form-title-text">家庭守護與動態同步</span>
+                    </div>
+                    <p class="form-tips">全家輸入同一個 Gmail，長輩動腦訓練，晚輩隨時掌握！</p>
+                    <div class="form-item">
+                        <label class="form-label-lg" for="familyInputEmail">1. 晚輩的 Gmail 信箱：</label>
+                        <input type="email" id="familyInputEmail" class="form-input-lg" placeholder="例如：family520@gmail.com" autocomplete="email">
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label-lg">2. 這台手機是誰在使用？</label>
+                        <div class="role-selector-grid">
+                            <label class="role-option-card">
+                                <input type="radio" name="familyRole" value="father" id="roleFather">
+                                <div class="role-card-body">
+                                    <span class="role-emoji">👨</span>
+                                    <span class="role-name">爸爸</span>
+                                    <span class="role-sub">長輩訓練</span>
+                                </div>
+                            </label>
+                            <label class="role-option-card">
+                                <input type="radio" name="familyRole" value="mother" id="roleMother">
+                                <div class="role-card-body">
+                                    <span class="role-emoji">👩</span>
+                                    <span class="role-name">媽媽</span>
+                                    <span class="role-sub">長輩訓練</span>
+                                </div>
+                            </label>
+                            <label class="role-option-card">
+                                <input type="radio" name="familyRole" value="junior" id="roleJunior">
+                                <div class="role-card-body">
+                                    <span class="role-emoji">🧑</span>
+                                    <span class="role-name">晚輩</span>
+                                    <span class="role-sub">守護關心</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-btn-group">
+                        <button type="button" class="btn-save-family" onclick="saveFamilyConfig()">💾 儲存並綁定</button>
+                        <button type="button" id="btnCancelFamilyForm" class="btn-cancel-family hidden" onclick="cancelFamilyForm()">取消</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="closeSettingsBtn" class="btn-close" style="margin-top: 16px;" onclick="closeSettingsModal()">關閉</button>
+        </div>
+    </div>
+
+    <!-- 💰 動腦獎金彈窗 -->
+    <div id="rewardModal" class="modal-overlay hidden">
+        <div class="modal-card reward-modal-card">
+            <button type="button" class="btn-modal-close-x" title="關閉視窗" onclick="closeRewardModal()">✕</button>
+            <div class="modal-title" style="color: #ffcc02;">💰 累積動腦獎金</div>
+
+            <div class="reward-balance-panel">
+                <div class="reward-balance-headline">你已獲得 <span id="rewardModalBalance" class="reward-balance-inline">0</span> 元的獎金</div>
+                <div class="reward-sponsor-line">獎金由銀髮失智預防協會提供</div>
+            </div>
+
+            <div class="reward-story-box">
+                <div class="reward-story-title">各難度過關獎金</div>
+                <div class="reward-rate-grid">
+                    <div class="reward-rate-item">標準 ×1：<strong>10元</strong></div>
+                    <div class="reward-rate-item">×2 倍數：<strong>20元</strong></div>
+                    <div class="reward-rate-item">×5 倍數：<strong>50元</strong></div>
+                    <div class="reward-rate-item highlight">×7 倍數：<strong>70元</strong></div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-close" onclick="closeRewardModal()">關閉</button>
         </div>
     </div>
 
@@ -292,10 +340,12 @@
     <div id="resultModal" class="modal-overlay hidden">
         <div class="modal-content">
             <div class="modal-title">🎉 挑戰完成！</div>
-            <div id="finalScore" class="modal-score">本次成績：0.00 秒</div>
+            <div id="finalScore" class="modal-score">本次成績：0 秒</div>
+            <div id="rewardSummaryBox" class="reward-summary-box"></div>
             <div id="rankMessage" class="modal-rank"></div>
             <div id="praiseMessage" class="modal-praise"></div>
-            <button id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
+            <button type="button" class="btn-withdraw-inline" onclick="openRewardModalFromResult()">💰 查看累積獎金</button>
+            <button type="button" id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
         </div>
     </div>
 
@@ -305,14 +355,14 @@
             <div class="modal-title">📊 歷史戰績</div>
             <div id="historyModeLabel" class="history-subtitle">保留近 90 天的最佳紀錄</div>
             <div id="historyList" class="history-list"></div>
-            <button id="closeHistoryBtn" class="btn-close" onclick="closeHistoryModal()">關閉</button>
+            <button type="button" id="closeHistoryBtn" class="btn-close" onclick="closeHistoryModal()">關閉</button>
         </div>
     </div>
 
-    <!-- 系統設計與開發建議反饋彈窗 (Feedback Modal) -->
+    <!-- 系統設計與開發建議反饋彈窗 -->
     <div id="feedbackModal" class="modal-overlay hidden">
         <div class="modal-card feedback-modal-card">
-            <button id="btn-close-feedback-modal" class="btn-modal-close-x" title="關閉視窗" onclick="closeFeedbackModal()">✕</button>
+            <button type="button" id="btn-close-feedback-modal" class="btn-modal-close-x" title="關閉視窗" onclick="closeFeedbackModal()">✕</button>
             <div class="feedback-modal-header">
                 <div class="feedback-avatar-badge">
                     <span style="font-size: 26px;">💡</span>
@@ -333,18 +383,18 @@
                     <label class="form-label" style="font-size: 16px; font-weight: 800; color:#f8fafc; display:block; margin-bottom:4px; text-align:left;">建議事項與回饋：</label>
                     <textarea id="feedback-input-content" class="form-input" rows="4" placeholder="請在此留下您對玩法、字體大小、語音或版面的任何寶貴建議..."></textarea>
                 </div>
-                <button id="btn-submit-feedback" class="btn-primary-save" onclick="submitFeedback()">✉️ 送出建議</button>
+                <button type="button" id="btn-submit-feedback" class="btn-primary-save" onclick="submitFeedback()">✉️ 送出建議</button>
             </div>
         </div>
     </div>
 
-    <script src="game.js?v=8.01"></script>
+    <script src="game.js?v=5.0"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=8.01')
-                    .then(registration => console.log('1~50 遊戲 ServiceWorker 註冊成功！'))
+                navigator.serviceWorker.register('sw.js?v=5.0')
+                    .then(registration => console.log('1~50遊戲 V5.0 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });
         }

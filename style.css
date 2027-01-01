@@ -28,6 +28,7 @@
     --radius-md:     14px;
     --radius-lg:     22px;
     --radius-full:   9999px;
+    --board-width:   min(94vw, calc(100dvh - 265px), 430px);
 }
 
 * {
@@ -79,7 +80,8 @@ body {
 }
 
 .header-content {
-    max-width: 500px;
+    width: 100%;
+    max-width: var(--board-width);
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -210,8 +212,10 @@ html.is-pwa-standalone #btn-header-install {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 0 2px;
+    padding: 0;
     width: 100%;
+    max-width: var(--board-width);
+    margin: 0 auto;
     flex-shrink: 0;
 }
 
@@ -359,8 +363,8 @@ html.is-pwa-standalone #btn-header-install {
     display: grid;
     gap: 4px;
     width: 100%;
-    max-width: min(94vw, calc(100dvh - 240px), 430px);
-    max-height: min(94vw, calc(100dvh - 240px), 430px);
+    max-width: var(--board-width);
+    max-height: var(--board-width);
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
     margin: 0 auto;
@@ -411,12 +415,12 @@ html.is-pwa-standalone #btn-header-install {
    ========================================== */
 .divider-double {
     width: 100%;
-    max-width: 440px;
+    max-width: var(--board-width);
     display: flex;
     flex-direction: column;
     gap: 3px;
     margin: 2px auto;
-    padding: 0 4px;
+    padding: 0;
     flex-shrink: 0;
 }
 
@@ -500,9 +504,9 @@ html.is-pwa-standalone #btn-header-install {
     margin: 0;
 }
 
-/* 第二行：計數器 (字級調大一級) */
+/* 第二行：計數器 (稍微縮小以釋放垂直空間) */
 .footer-counters {
-    font-size: clamp(16px, 4.5vw, 19px);
+    font-size: clamp(13px, 3.6vw, 15px);
     color: #a5d6a7;
     font-weight: 800;
     display: flex;
@@ -515,7 +519,7 @@ html.is-pwa-standalone #btn-header-install {
 
 .footer-counters strong {
     color: #80cbc4;
-    font-size: clamp(16px, 4.5vw, 19px);
+    font-size: clamp(13px, 3.6vw, 15px);
     font-weight: 900;
 }
 
@@ -1363,4 +1367,573 @@ html.is-pwa-standalone #btn-header-install {
         filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65));
         opacity: 1;
     }
+}
+
+
+/* ==========================================================================
+   7. 1到50測試版 v9.05 樣式 (頂端列放大累計獎金 + 深色高對比底 + 放大圖示與直式數字)
+   ========================================================================== */
+
+.header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.header-mini-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border: 2.5px solid #ffcc02;
+}
+
+.header-actions {
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-header-install {
+    font-size: 14px;
+    padding: 6px 10px;
+}
+
+.btn-settings-gear {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 24px;
+}
+
+/* 接續殘局提示橫條 */
+.resume-banner {
+    width: 100%;
+    max-width: var(--board-width);
+    background: rgba(16, 185, 129, 0.2);
+    border: 1.5px solid #34d399;
+    color: #d1fae5;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 0 auto;
+    flex-shrink: 0;
+    animation: fadeInDown 0.25s ease;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 頂端列：深邃午夜藍黑底凸顯金色錢袋，預留 4 至 5 位數獎金緩衝空間 */
+.btn-header-reward {
+    background: linear-gradient(135deg, #0b1b2b 0%, #071320 100%);
+    border: 2px solid #ffcc02;
+    color: #fde047;
+    font-size: clamp(19px, 5.2vw, 23px);
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0 14px rgba(255, 204, 2, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.12s ease;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 6px rgba(250, 204, 21, 0.35);
+}
+
+.btn-header-reward:active {
+    transform: scale(0.95);
+}
+
+/* 計時列：靠右對齊於難度與紀錄上方 */
+.timer-row {
+    width: 100%;
+    max-width: var(--board-width);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.timer {
+    color: #86efac;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(15px, 4vw, 17px);
+    font-weight: 900;
+    min-width: 82px;
+    text-align: right;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(134, 239, 172, 0.45);
+}
+
+/* 5 欄等寬資訊列：與下方 5x5 格子完全齊平 */
+.info-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    align-items: end;
+    width: 100%;
+    max-width: var(--board-width);
+    margin: 0 auto;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.info-slot-1 { grid-column: 1 / 2; }
+.info-slot-23 { grid-column: 2 / 4; }
+.info-slot-4 { grid-column: 4 / 5; }
+.info-slot-5 { grid-column: 5 / 6; }
+
+/* 第 1 格「提示」、第 4 格「難度」、第 5 格「紀錄」統一尺寸與螢光字感 */
+.target-hint,
+.btn-difficulty-square,
+.btn-history-square {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 74px;
+    min-height: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.target-hint:active,
+.btn-difficulty-square:active,
+.btn-history-square:active {
+    transform: scale(0.94);
+}
+
+/* 第 1 格：金色提示翻牌 */
+.target-hint.hint-masked {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2.5px solid #fbbf24;
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.target-hint.hint-revealed {
+    background: #0b1329;
+    border: 2.5px solid #fde047;
+    box-shadow: 0 0 20px rgba(253, 224, 71, 0.55), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hint-number.hint-label-text {
+    font-size: clamp(21px, 5.8vw, 25px);
+    color: #fde047;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(250, 204, 21, 0.85), 0 0 18px rgba(250, 204, 21, 0.5);
+}
+
+/* 第 2 至 3 格：無框直式加法算式，從第 2 格左側往右展開 */
+.vertical-calc-wrap {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding-left: 6px;
+    min-width: 0;
+}
+
+.vertical-calc-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    min-width: 92px;
+    padding: 0 2px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+}
+
+.calc-row {
+    display: flex;
+    align-items: center;
+    font-size: clamp(28px, 7.6vw, 34px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.calc-augend {
+    justify-content: flex-end;
+    color: #f8fafc;
+}
+
+.calc-addend {
+    justify-content: space-between;
+    color: #a5f3fc;
+    gap: 10px;
+}
+
+.calc-op {
+    color: #7dd3fc;
+    font-size: clamp(28px, 7.6vw, 34px);
+    line-height: 0.96;
+    padding-right: 2px;
+}
+
+.calc-line {
+    width: 100%;
+    height: 3px;
+    background: #e2e8f0;
+    margin: 3px 0;
+    border-radius: 1.5px;
+}
+
+.calc-answer {
+    justify-content: flex-end;
+    color: #ffcc02;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(255, 204, 2, 0.45);
+}
+
+/* 第 4 格：青藍螢光「難度」按鈕 */
+.btn-difficulty-square {
+    background: linear-gradient(135deg, #0b1e33 0%, #091729 100%);
+    border: 2.5px solid #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.btn-difficulty-square:active {
+    background: #0c2a47;
+}
+
+.diff-label-text {
+    font-size: clamp(21px, 5.8vw, 25px);
+    font-weight: 900;
+    color: #7dd3fc;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.95), 0 0 22px rgba(56, 189, 248, 0.65);
+}
+
+/* 第 5 格：翡翠綠螢光「紀錄」按鈕 */
+.btn-history-square {
+    background: linear-gradient(135deg, #062b22 0%, #052019 100%);
+    border: 2.5px solid #10b981;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.btn-history-square:active {
+    background: #064e3b;
+}
+
+.history-label-text {
+    font-size: clamp(21px, 5.8vw, 25px);
+    font-weight: 900;
+    color: #6ee7b7;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.9), 0 0 20px rgba(16, 185, 129, 0.55);
+}
+
+/* 獨立難度彈窗樣式 */
+.diff-sponsor-banner {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.25) 0%, rgba(16, 185, 129, 0.2) 100%);
+    border: 1.5px solid #fbbf24;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 900;
+    color: #fef08a;
+    text-align: center;
+}
+
+.diff-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.diff-label-row .diff-label {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.diff-bonus-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffcc02;
+    white-space: nowrap;
+}
+
+/* 設定彈窗內：鼓勵語音音效開關列 */
+.settings-voice-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #0b1f13;
+    border: 1.5px solid #2e7d32;
+    border-radius: 14px;
+}
+
+.settings-voice-label {
+    font-size: 17px;
+    font-weight: 900;
+    color: #f8fafc;
+}
+
+.btn-settings-voice {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: 1.5px solid #34d399;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-settings-voice.is-muted {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: #f87171;
+    color: #fecaca;
+}
+
+.btn-settings-voice:active {
+    transform: scale(0.95);
+}
+
+/* 窄手機 (<= 400px)：維持字體大顆清晰 */
+@media (max-width: 400px) {
+    .app-header {
+        padding: 5px 8px;
+    }
+    .header-left-group {
+        gap: 6px;
+    }
+    .header-mini-avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+    .btn-header-reward {
+        font-size: 18px;
+        padding: 5px 9px;
+    }
+    .btn-header-install {
+        font-size: 12px;
+        padding: 5px 7px;
+    }
+    .btn-settings-gear {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        font-size: 22px;
+    }
+    .timer {
+        font-size: 15px;
+        min-width: 78px;
+    }
+    .target-hint,
+    .btn-difficulty-square,
+    .btn-history-square {
+        height: 66px;
+    }
+    .hint-number.hint-label-text,
+    .diff-label-text,
+    .history-label-text {
+        font-size: 21px;
+    }
+    .vertical-calc-wrap {
+        padding-left: 4px;
+    }
+    .vertical-calc-box {
+        min-width: 80px;
+    }
+    .calc-row,
+    .calc-op {
+        font-size: 26px;
+    }
+    .diff-label-row .diff-label,
+    .diff-bonus-text {
+        font-size: 18px;
+    }
+}
+
+/* 電腦版與較矮螢幕：保持一屏完整比例優雅 */
+@media (min-width: 768px), (max-height: 760px) {
+    .main-container {
+        gap: 5px;
+    }
+    .target-hint,
+    .btn-difficulty-square,
+    .btn-history-square {
+        height: 68px;
+    }
+    .calc-row,
+    .calc-op {
+        font-size: 30px;
+    }
+}
+
+/* 電腦版專屬：隱藏捲軸、優先確保頂部秒數可見，並縮小底部設計列至與統計行等大 */
+@media (min-width: 768px) {
+    :root {
+        --board-width: min(94vw, calc(100dvh - 295px), 415px);
+    }
+    .main-container {
+        justify-content: flex-start;
+        padding-top: 4px;
+        overflow: hidden;
+    }
+    .grid-cell {
+        font-size: clamp(26px, 6.2vmin, 43px);
+    }
+    .grid-cell.three-digit {
+        font-size: clamp(20px, 4.8vmin, 33px);
+    }
+    .footer-design-text {
+        font-size: clamp(13px, 3.6vw, 15px);
+    }
+    .btn-footer-suggest {
+        font-size: clamp(13px, 3.6vw, 15px);
+        padding: 2px 10px;
+    }
+}
+
+/* 動腦獎金彈窗 */
+.reward-modal-card {
+    background: #0b1f13;
+    border: 2.5px solid #fbbf24;
+    box-shadow: 0 0 32px rgba(251, 191, 36, 0.25);
+    text-align: center;
+    padding: 22px 18px;
+}
+
+.reward-balance-panel {
+    background: linear-gradient(135deg, #422006 0%, #713f12 100%);
+    border: 2px solid #facc15;
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.reward-balance-headline {
+    font-size: 24px;
+    font-weight: 900;
+    color: #fef08a;
+    line-height: 1.4;
+}
+
+.reward-balance-inline {
+    font-size: 38px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(250, 204, 21, 0.55);
+    padding: 0 4px;
+}
+
+.reward-sponsor-line {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fde68a;
+    margin-top: 8px;
+}
+
+.reward-story-box {
+    background: #132e1c;
+    border: 1.5px solid #2e7d32;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.reward-story-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #4ade80;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.reward-rate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.reward-rate-item {
+    background: #0b1f13;
+    border: 1px solid #2e7d32;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 15px;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+.reward-rate-item strong {
+    color: #ffcc02;
+}
+
+.reward-rate-item.highlight {
+    border-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+}
+
+/* 結算彈窗獎金摘要區塊 */
+.reward-summary-box {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.25) 0%, rgba(180, 83, 9, 0.25) 100%);
+    border: 2px solid #fbbf24;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 8px 0 12px 0;
+    text-align: left;
+    color: #fef3c7;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.reward-summary-box strong {
+    color: #fde047;
+}
+
+.btn-withdraw-inline {
+    width: 100%;
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 10px 16px;
+    border: 1.5px solid #fbbf24;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #78350f;
+    margin-bottom: 10px;
+}
+
+.btn-withdraw-inline:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #78350f;
 }
