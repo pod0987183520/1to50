@@ -18,7 +18,7 @@
     <link rel="icon" href="z_img_app_192.png?v=5.0" type="image/png">
     <link rel="apple-touch-icon" href="z_img_app_192.png?v=5.0">
     <link rel="manifest" href="manifest.json?v=5.0">
-    <link rel="stylesheet" href="style.css?v=5.0">
+    <link rel="stylesheet" href="style.css?v=5.01">
     <script>
         // LINE 內嵌瀏覽器極速逃脫機制與 PWA 判斷
         (function() {
@@ -188,7 +188,7 @@
     <div id="difficultyModal" class="modal-overlay hidden">
         <div class="modal-content difficulty-modal-content">
             <div class="modal-title" style="color: #7dd3fc;">🎯 選擇挑戰難度</div>
-            <div class="diff-sponsor-banner">🏛️ 獎金由銀髮失智預防協會提供</div>
+            <div class="diff-sponsor-banner">🏛️ 獎金由銀髮失智協會提供</div>
 
             <div class="difficulty-options">
                 <div class="difficulty-option" id="diff-x1" data-step="1">
@@ -319,7 +319,7 @@
 
             <div class="reward-balance-panel">
                 <div class="reward-balance-headline">你已獲得 <span id="rewardModalBalance" class="reward-balance-inline">0</span> 元的獎金</div>
-                <div class="reward-sponsor-line">獎金由銀髮失智預防協會提供</div>
+                <div class="reward-sponsor-line">獎金由銀髮失智協會提供</div>
             </div>
 
             <div class="reward-story-box">
@@ -338,14 +338,26 @@
 
     <!-- 挑戰完成結算彈窗 -->
     <div id="resultModal" class="modal-overlay hidden">
-        <div class="modal-content">
+        <div class="modal-content result-modal-content">
             <div class="modal-title">🎉 挑戰完成！</div>
             <div id="finalScore" class="modal-score">本次成績：0 秒</div>
+            <div id="rankMessage" class="modal-rank result-rank-box"></div>
             <div id="rewardSummaryBox" class="reward-summary-box"></div>
-            <div id="rankMessage" class="modal-rank"></div>
-            <div id="praiseMessage" class="modal-praise"></div>
-            <button type="button" class="btn-withdraw-inline" onclick="openRewardModalFromResult()">💰 查看累積獎金</button>
+            <button type="button" class="btn-withdraw-inline" onclick="openRedeemModal()">💰 兌換獎金</button>
             <button type="button" id="restartBtn" class="btn-restart" onclick="restartGame()">再玩一次</button>
+        </div>
+    </div>
+
+    <!-- 兌換獎金完成彈窗 (關閉後自動再玩一局) -->
+    <div id="redeemModal" class="modal-overlay hidden">
+        <div class="modal-card redeem-modal-card">
+            <div class="modal-title" style="color: #ffcc02;">🎉 獎金兌換完成</div>
+            <div class="redeem-message-box">
+                <div class="redeem-main-text">已將獎金匯到你的郵局帳戶了！</div>
+                <div class="redeem-amount-line">累計獎金：<strong id="redeemBalance">0</strong> 元</div>
+                <div class="redeem-sponsor-line">獎金由銀髮失智協會提供</div>
+            </div>
+            <button type="button" class="btn-restart" onclick="closeRedeemAndRestart()">關閉</button>
         </div>
     </div>
 
@@ -388,12 +400,12 @@
         </div>
     </div>
 
-    <script src="game.js?v=5.0"></script>
+    <script src="game.js?v=5.01"></script>
 
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js?v=5.0')
+                navigator.serviceWorker.register('sw.js?v=5.01')
                     .then(registration => console.log('1~50遊戲 V5.0 ServiceWorker 註冊成功！'))
                     .catch(err => console.error('ServiceWorker 註冊失敗: ', err));
             });

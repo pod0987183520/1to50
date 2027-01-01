@@ -1902,38 +1902,113 @@ html.is-pwa-standalone #btn-header-install {
     background: rgba(251, 191, 36, 0.12);
 }
 
+/* 結算彈窗：所有文字不低於 20px，精簡排版清楚易讀 */
+.result-modal-content {
+    padding: 22px 18px;
+}
+
+.result-rank-box {
+    font-size: 21px;
+    font-weight: 900;
+    color: #e0f2fe;
+    text-align: center;
+    margin: 8px 0 12px 0;
+    line-height: 1.5;
+}
+
+.result-rank-line {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1.5px solid #38bdf8;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+}
+
+.result-record-line {
+    background: rgba(74, 222, 128, 0.18);
+    border: 1.5px solid #4ade80;
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: #dcfce7;
+}
+
 /* 結算彈窗獎金摘要區塊 */
 .reward-summary-box {
     background: linear-gradient(135deg, rgba(217, 119, 6, 0.25) 0%, rgba(180, 83, 9, 0.25) 100%);
     border: 2px solid #fbbf24;
     border-radius: 12px;
-    padding: 10px 12px;
-    margin: 8px 0 12px 0;
+    padding: 12px 14px;
+    margin: 8px 0 14px 0;
     text-align: left;
     color: #fef3c7;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.55;
 }
 
 .reward-summary-box strong {
     color: #fde047;
+    font-size: 21px;
 }
 
 .btn-withdraw-inline {
     width: 100%;
     background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
     color: #ffffff;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 900;
-    padding: 10px 16px;
+    padding: 12px 16px;
     border: 1.5px solid #fbbf24;
     border-radius: 50px;
     cursor: pointer;
     box-shadow: 0 4px 0 #78350f;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .btn-withdraw-inline:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 #78350f;
+}
+
+/* 兌換獎金完成彈窗 */
+.redeem-modal-card {
+    background: #0b1f13;
+    border: 2.5px solid #fbbf24;
+    box-shadow: 0 0 32px rgba(251, 191, 36, 0.3);
+    text-align: center;
+    padding: 24px 20px;
+}
+
+.redeem-message-box {
+    background: linear-gradient(135deg, #422006 0%, #713f12 100%);
+    border: 2px solid #facc15;
+    border-radius: 14px;
+    padding: 18px 14px;
+    margin: 12px 0 18px 0;
+}
+
+.redeem-main-text {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.redeem-amount-line {
+    font-size: 21px;
+    font-weight: 900;
+    color: #fef08a;
+    margin-bottom: 6px;
+}
+
+.redeem-amount-line strong {
+    font-size: 26px;
+    color: #ffffff;
+}
+
+.redeem-sponsor-line {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fde68a;
 }

@@ -1,5 +1,5 @@
 // ==========================================
-// 1. 遊戲核心變數與常數宣告 (1~50遊戲 V5.0 正式版)
+// 1. 遊戲核心變數與常數宣告 (1~50遊戲 V5.01 正式版)
 // ==========================================
 const KEY_SAVED_MODE = '1to50_saved_mode';
 const KEY_SAVED_STATE = '1to50_saved_state';
@@ -47,8 +47,9 @@ const DOM = {
     resultModal: document.getElementById('resultModal'),
     finalScore: document.getElementById('finalScore'),
     rewardSummaryBox: document.getElementById('rewardSummaryBox'),
-    praiseMsg: document.getElementById('praiseMessage'),
     rankMsg: document.getElementById('rankMessage'),
+    redeemModal: document.getElementById('redeemModal'),
+    redeemBalance: document.getElementById('redeemBalance'),
     historyModal: document.getElementById('historyModal'),
     historyList: document.getElementById('historyList'),
     historyModeLabel: document.getElementById('historyModeLabel'),
@@ -307,9 +308,16 @@ window.closeRewardModal = function closeRewardModal() {
     if (DOM.rewardModal) DOM.rewardModal.classList.add('hidden');
 };
 
-window.openRewardModalFromResult = function openRewardModalFromResult() {
+window.openRedeemModal = function openRedeemModal() {
+    const balance = getRewardBalance();
     if (DOM.resultModal) DOM.resultModal.classList.add('hidden');
-    openRewardModal();
+    if (DOM.redeemBalance) DOM.redeemBalance.innerText = String(balance);
+    if (DOM.redeemModal) DOM.redeemModal.classList.remove('hidden');
+};
+
+window.closeRedeemAndRestart = function closeRedeemAndRestart() {
+    if (DOM.redeemModal) DOM.redeemModal.classList.add('hidden');
+    restartGame();
 };
 
 // 輔助函式：數字轉國字
@@ -322,7 +330,7 @@ function getHistoryKey() {
     return MODES[currentMode].key;
 }
 
-// 雙軌排行演算法
+// 精簡排行顯示：僅顯示本日第幾名（不超過 10 字）＋ 刷新歷史紀錄時一行提示
 function calculateRankInHistory(currentScore, timestamp) {
     const currentSeconds = parseFloat(currentScore);
     let history = [];
@@ -346,37 +354,15 @@ function calculateRankInHistory(currentScore, timestamp) {
     todayRecords.sort((a, b) => parseFloat(a.score) - parseFloat(b.score));
 
     const todayRank = todayRecords.findIndex(item => item.timestamp === timestamp) + 1;
-    const todayBest = parseFloat(todayRecords[0].score);
-
-    let todayHtml = `<div style="background-color: rgba(56, 189, 248, 0.15); padding: 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #38bdf8; color: #e0f2fe;">`;
-    if (todayRank === 1) {
-        todayHtml += `🏆 <strong>本日戰績：</strong><br>太厲害了！守住今天的冠軍寶座！`;
-    } else {
-        const diffToFirst = Math.max(0, Math.round(currentSeconds - todayBest));
-        todayHtml += `🏆 <strong>本日第${convertToChinese(todayRank)}名：</strong><br>只要再快 ${diffToFirst} 秒<br>就可以達到第一名！`;
-    }
-    todayHtml += `</div>`;
+    let html = `<div class="result-rank-line">🏆 本日第 ${todayRank} 名！</div>`;
 
     allRecords.sort((a, b) => parseFloat(a.score) - parseFloat(b.score));
-
-    let historyHtml = `<div style="background-color: rgba(74, 222, 128, 0.15); padding: 10px; border-radius: 10px; border: 1px solid #4ade80; color: #dcfce7;">`;
-
     const isNewRecord = (allRecords[0].timestamp === timestamp);
-    const historyRank = allRecords.findIndex(item => item.timestamp === timestamp) + 1;
-
     if (isNewRecord) {
-        const oldBest = allRecords.length > 1 ? Math.round(parseFloat(allRecords[1].score)) : null;
-        historyHtml += `📈 <strong>恭喜你刷新歷史紀錄 &lt;第一名&gt;</strong><br>`;
-        historyHtml += oldBest !== null ? `(之前最佳成績為 ${oldBest} 秒)` : `(這是你的首戰紀錄喔！)`;
-    } else if (historyRank <= 5) {
-        const historyBest = Math.round(parseFloat(allRecords[0].score));
-        historyHtml += `📈 <strong>歷史排行榜第${convertToChinese(historyRank)}名：</strong><br>你的最高紀錄為 ${historyBest} 秒！`;
-    } else {
-        historyHtml += `📈 <strong>歷史紀錄：</strong><br>快達到歷史排行榜囉！`;
+        html += `<div class="result-record-line">🎉 恭喜刷新歷史紀錄！</div>`;
     }
-    historyHtml += `</div>`;
 
-    return todayHtml + historyHtml;
+    return html;
 }
 
 // 12階情緒價值
@@ -720,19 +706,15 @@ function endGame() {
     setRewardBalance(newBalance);
 
     if (DOM.rewardSummaryBox) {
-        const upgradeTip = currentMode < 7
-            ? `🔥 挑戰更高倍數（×7 倍數）每局可賺 <strong>70 元</strong>！`
-            : `👑 太強了！您正在挑戰最高獎金難度（每局 <strong>70 元</strong>）！`;
         DOM.rewardSummaryBox.innerHTML =
-            `🎉 本局獲得：<strong>+${earned} 元</strong><br>` +
-            `💰 你已獲得 <strong>${newBalance} 元</strong>的獎金<br>` +
-            `🏛️ 獎金由銀髮失智預防協會提供<br>` +
-            upgradeTip;
+            `本局獲得：<strong>+${earned} 元</strong><br>` +
+            `累計贏得：<strong>${newBalance} 元</strong>的獎金<br>` +
+            `獎金由銀髮失智協會提供<br>` +
+            `難度越高，賺越多錢！`;
     }
 
-    DOM.rankMsg.innerHTML = calculateRankInHistory(finalTime, nowTimestamp);
-    DOM.finalScore.innerText = `本次成績：${finalTime} 秒`;
-    DOM.praiseMsg.innerHTML = getPraiseMessage(finalTime);
+    if (DOM.rankMsg) DOM.rankMsg.innerHTML = calculateRankInHistory(finalTime, nowTimestamp);
+    if (DOM.finalScore) DOM.finalScore.innerText = `本次成績：${finalTime} 秒`;
 
     DOM.resultModal.classList.remove('hidden');
     saveScoreToLocal(finalTime, nowTimestamp);
