@@ -1,5 +1,5 @@
 // ==========================================
-// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.01)
+// 1. 遊戲核心變數與常數宣告 (1到50測試版 v9.04)
 // ==========================================
 const STORAGE_PREFIX = '1to50_test_';
 const KEY_SAVED_MODE = STORAGE_PREFIX + 'saved_mode';
@@ -739,6 +739,18 @@ window.closeDifficultyModal = function closeDifficultyModal() {
     if (modal) modal.classList.add('hidden');
 };
 
+window.openSettingsModal = function openSettingsModal() {
+    updateVoiceButtonUI();
+    renderFamilyView();
+    const modal = document.getElementById('settingsModal');
+    if (modal) modal.classList.remove('hidden');
+};
+
+window.closeSettingsModal = function closeSettingsModal() {
+    const modal = document.getElementById('settingsModal');
+    if (modal) modal.classList.add('hidden');
+};
+
 // ==========================================
 // 9. PWA 一鍵安裝機制 (獨立測試版鍵值)
 // ==========================================
@@ -1090,26 +1102,6 @@ window.showFamilyConfigForm = function showFamilyConfigForm() {
         if (btnCancel) btnCancel.classList.remove('hidden');
     } else {
         if (btnCancel) btnCancel.classList.add('hidden');
-    }
-};
-
-window.switchSettingsTab = function switchSettingsTab(tab) {
-    const tabBtnDiff = document.getElementById('tab-btn-diff');
-    const tabBtnFamily = document.getElementById('tab-btn-family');
-    const panelDiff = document.getElementById('tab-content-diff');
-    const panelFamily = document.getElementById('tab-content-family');
-
-    if (tab === 'diff') {
-        if (tabBtnDiff) tabBtnDiff.classList.add('active');
-        if (tabBtnFamily) tabBtnFamily.classList.remove('active');
-        if (panelDiff) panelDiff.classList.remove('hidden');
-        if (panelFamily) panelFamily.classList.add('hidden');
-    } else {
-        if (tabBtnDiff) tabBtnDiff.classList.remove('active');
-        if (tabBtnFamily) tabBtnFamily.classList.add('active');
-        if (panelDiff) panelDiff.classList.add('hidden');
-        if (panelFamily) panelFamily.classList.remove('hidden');
-        renderFamilyView();
     }
 };
 
